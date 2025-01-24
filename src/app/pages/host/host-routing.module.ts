@@ -1,0 +1,40 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { HostComponent } from './host.component';
+import { WelcomeComponent } from './welcome/welcome.component';
+import { UserSelectComponent } from './user-select/user-select.component';
+import { GameRulesComponent } from './game-rules/game-rules.component';
+import { QuestionsComponent } from './questions/questions.component';
+import { QuizSummaryComponent } from './quiz-summary/quiz-summary.component';
+import { BoxSelectionComponent } from './box-selection/box-selection.component';
+import { GameSummaryComponent } from './game-summary/game-summary.component';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: HostComponent,
+    children: [
+      { path: 'welcome', component: WelcomeComponent },
+      { path: 'pick-player', component:  UserSelectComponent },
+      { path: 'game-rules', component: GameRulesComponent },
+      { path: 'questions', component: QuestionsComponent },
+
+      { path: 'quiz-summary', component: QuizSummaryComponent },
+      {
+        path: 'prize-selection',
+        component: BoxSelectionComponent,
+      },
+      {
+        path: 'game-summary',
+        component: GameSummaryComponent,
+      },
+      { path: '', redirectTo: 'welcome', pathMatch: 'full' },
+    ],
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class HostRoutingModule { }
