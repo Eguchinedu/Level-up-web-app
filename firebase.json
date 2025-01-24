@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "dist/level-up-web-app/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
