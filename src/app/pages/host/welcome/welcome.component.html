@@ -1,38 +1,81 @@
+<!-- bg to change from bg-primaryGd to bg-secondaryGd -->
 <div
-  class="h-screen w-full flex items-start justify-center bg-primaryGd relative overflow-hidden"
+  #background
+  class="h-screen w-full flex items-start justify-center relative overflow-hidden "
 >
   <!-- Radial Burst -->
   <div
-   class="absolute inset-0  w-[100vw] h-[100vh] bg-lightburst animate-pulse  overflow-hidden"
+    class="absolute inset-0 w-[100vw] h-[100vh] bg-lightburst animate-pulse overflow-hidden"
     style="transform-origin: center center; will-change: transform"
   ></div>
 
   <!-- Center Content 1 -->
-  <div class=" flex flex-col justify-center items-center z-10 mt-20 ">
-    <div class="h-[250px] w-[250px]">
-      <img src="../../../../assets/images/Logo.png" alt="logo" class="w-full" />
-    </div>
-    <div class="flex relative items-center justify-center">
+  <div class="flex flex-col justify-center items-center z-10 mt-20">
+    <!-- logo to move up abit -->
+    <div class="h-[150px] w-[250px]">
       <img
-        src="../../../../assets/images/coin.png"
-        alt="Coin"
-        class="w-40 h-32"
-      />
-      <img
-        src="../../../../assets/images/trophy.png"
-        alt="Trophy"
-        class="w-80 h-72 absolute -bottom-10"
-      />
-      <img
-        src="../../../../assets/images/coin.png"
-        alt="Coin_2"
-        class="w-40 h-32"
+        src="../../../../assets/images/Logo.png"
+        alt="logo"
+        class="w-full"
+        #logo
       />
     </div>
 
-    <p class="text-lg text-white mt-2">Get Lucky, Win Big!!!</p>
+    <!-- first animation coin to slide in from left and right while thophy fades in the this whole section to fade out after 3secs -->
+    <div
+      class="absolute inset-0 flex flex-col justify-center items-center mt-20"
+      #content_one
+    >
+      <div class="flex relative items-center justify-center">
+        <img
+          src="../../../../assets/images/coin.png"
+          alt="Coin"
+          class="w-40 h-32"
+          #coin_one
+        />
+        <img
+          src="../../../../assets/images/trophy.png"
+          alt="Trophy"
+          class="w-80 h-72 absolute -bottom-10"
+          #trophy
+        />
+        <img
+          src="../../../../assets/images/coin.png"
+          alt="Coin_2"
+          class="w-40 h-32"
+          #coin_two
+        />
+      </div>
+
+      <p class="text-lg text-white mt-2 font-bold">Get Lucky, Win Big!!!</p>
+    </div>
+    <!-- second animation to fade in  -->
+    <div
+      class="absolute inset-0 flex flex-col items-center justify-center gap-7"
+      #content_two
+    >
+      <p class="text-white text-sm text-outline font-semibold">
+        {{ todayDate | dateSuffix }}
+      </p>
+      <div class="w-[360px] animate-pulse">
+        <img
+          src="../../../../assets/images/Start a New game show.png"
+          alt="start_text"
+          class="w-full"
+        />
+      </div>
+      <div>
+        <p
+          class="text-white font-bold flex items-center justify-between gap-5 border-gray-300 border-[1px] rounded-2xl p-3 bg-slate-100 bg-opacity-20"
+        >
+          <span>www.pickprizegs.com/live</span>
+          <span><i class="bi bi-copy"></i></span>
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <app-button label="Start" variant="primary"(onClick)="nextPage()" > </app-button>
+      </div>
+    </div>
   </div>
-
- 
-
 </div>
