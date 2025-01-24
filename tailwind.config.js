@@ -34,7 +34,6 @@ module.exports = {
         `,
         lightburst: `radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(0,0,0,0) 70%), repeating-conic-gradient(from 0deg at center, rgba(255,255,255,0.1) 0deg, rgba(255,255,255,0.1) 10deg, rgba(0,0,0,0) 10deg, rgba(0,0,0,0) 20deg)`,
         buttonGd001: `
-          linear-gradient(0deg, #6E55BE, #6E55BE),
           linear-gradient(180deg, #4FB7D4 0%, #308F8F 20.83%, #145959 94.27%)
         `,
         buttonGd002: `
@@ -60,6 +59,9 @@ module.exports = {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
         },
+      },
+      boxShadow: {
+        textOutline: "0 0 2px 2px rgba(17, 72, 72, 1)", 
       },
     },
   },

@@ -1,0 +1,17 @@
+<button
+  [type]="type"
+  [class]="buttonClass"
+  [disabled]="isDisabled || loading"
+  (click)="onClick.emit()"
+  class="flex items-center relative text-xs md:text-sm justify-center space-x-2 w-full disabled:cursor-not-allowed disabled:bg-[#8f9696] disabled:border-[#454848] tracking-wider animate-bounce min-w-[150px] "
+  style="text-shadow: 0 0 4px rgba(17, 72, 72, 1), 0 0 10px rgba(17, 72, 72, 1);"
+>
+
+<img src="../../../../assets/images/btn_elipse_one.png" alt="" class="absolute w-[13px] h-[6px] top-1 right-1 rotate-12" >
+<img src="../../../../assets/images/btn_elipse_two.png" alt="" class="absolute w-[7px] h-[4px] top-1 right-5 rotate-12">
+
+
+  {{ label }}
+</button>
+
+
