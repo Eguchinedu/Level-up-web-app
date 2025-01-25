@@ -18,7 +18,7 @@ export class ButtonComponent {
   @Output() onClick = new EventEmitter<void>(); // Click event emitter
 
   get buttonClass(): string {
-    const baseClass = 'border-[4px] py-2 px-4 rounded-lg text-white text-outline font-bold';
+    const baseClass = 'border-[6px] p-2 md:py-4 md:px-4 rounded-xl text-white text-outline font-bold';
     const variants = {
       primary: ' bg-buttonGd001 border-[#114848]',
       primaryTwo: 'bg-logo005 border-logo002',
