@@ -5,11 +5,19 @@ import { RouterModule } from '@angular/router';
 import { DateSuffixPipe } from './pipes/date-suffix.pipe';
 import { ButtonComponent } from './reuseable-components/button/button.component';
 import { WrapperComponent } from './reuseable-components/wrapper/wrapper.component';
+import { CorrectModalComponent } from './reuseable-components/modals/correct-modal/correct-modal.component';
+import { FailModalComponent } from './reuseable-components/modals/fail-modal/fail-modal.component';
 
 
 
 @NgModule({
-  declarations: [DateSuffixPipe, ButtonComponent, WrapperComponent],
+  declarations: [
+    DateSuffixPipe,
+    ButtonComponent,
+    WrapperComponent,
+    CorrectModalComponent,
+    FailModalComponent,
+  ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule],
   exports: [
     CommonModule,
@@ -19,6 +27,8 @@ import { WrapperComponent } from './reuseable-components/wrapper/wrapper.compone
     DateSuffixPipe,
     ButtonComponent,
     WrapperComponent,
+    CorrectModalComponent,
+    FailModalComponent,
   ],
 })
 export class SharedModule {}
