@@ -1,3 +1,119 @@
 <app-wrapper>
-    <p>User Select</p>
+  <div class="mt-20 flex flex-col justify-start items-center gap-6">
+    <div
+      class="border-[2px] border-transparent rounded-lg px-5 py-1 shadow-inner shadow-gray-400"
+    >
+      <p class="flex flex-col items-center justify-center gap-3">
+        <span class="text-5xl font-bold">{{ total }}</span>
+        <span class="font-medium">Entries</span>
+      </p>
+    </div>
+
+    <!-- first screen -->
+    <div
+      *ngIf="(currentScreen | async) === 'first'"
+      class="text-center flex-col gap-4"
+    >
+      <div class="w-[250px] h-fit relative">
+        <img src="../../../../assets/images/user-enter.png" class="w-full" />
+        <img
+          src="../../../../assets/images/user-profile.png"
+          class="absolute top-[25%] left-[2%] -rotate-45"
+        />
+      </div>
+      <p class="font-medium animate-pulse">
+        Waiting for participant entries<span
+          class="dot-animate animate-dotstep delay-[0ms]"
+          >.</span
+        >
+        <span class="dot-animate animate-dotstep delay-[200ms]">.</span>
+        <span class="dot-animate animate-dotstep delay-[400ms]">.</span>
+      </p>
+    </div>
+
+    <!-- second screen -->
+    <div
+      *ngIf="(currentScreen | async) === 'second'"
+      class="flex flex-col items-center justify-center"
+    >
+      <div class="w-full h-[100px] relative flex flex-col items-center">
+        <img
+          src="../../../../assets/images/user-pop-up.png"
+          class="absolute object-cover"
+          #profilejoinone
+        />
+        <img
+          src="../../../../assets/images/user-pop-up.png"
+          class="absolute top-6"
+          #profilejointwo
+        />
+        <img
+          src="../../../../assets/images/user-pop-up.png"
+          class="absolute top-9"
+          #profilejointhree
+        />
+      </div>
+      <p #profilename><span>&#64;username</span> just joined</p>
+    </div>
+
+    <!-- third screen -->
+    <div
+      *ngIf="(currentScreen | async) === 'third'"
+      class="flex flex-col items-center justify-center"
+    >
+      <div class="w-[250px] h-fit relative flex flex-col items-center">
+        <img
+          src="../../../../assets/images/user-select.png"
+          class="w-full object-cover"
+          #spinnerselect
+        />
+      </div>
+    </div>
+
+    <!-- last screen -->
+    <div
+      *ngIf="(currentScreen | async) === 'last'"
+      class="flex flex-col items-center justify-center gap-6"
+    >
+      <canvas
+        id="confettiCanvas"
+        class="absolute top-0 left-0 w-full h-full"
+      ></canvas>
+      <div class="w-[250px] h-fit relative flex flex-col items-center">
+        <img
+          src="../../../../assets/images/Congratulations!.png"
+          class="w-full object-cover"
+        />
+      </div>
+      <div class="border-[5px] rounded-xl border-slate-100 text-primary001 bg-primaryGd002 w-full py-4 font-semibold text-center">
+        <p>&#64;username</p>
+      </div>
+      <div class="font-medium text-sm text-center">
+        <p>Up to the Next Level!</p>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center mt-4">
+      <app-button
+        *ngIf="
+          (currentScreen | async) === 'first' ||
+          (currentScreen | async) === 'second' ||
+          (currentScreen | async) === 'last'
+        "
+        variant="primary"
+        [isDisabled]="(currentScreen | async) === 'first'"
+        label="Random Select"
+        className=" hover:scale-110 transition duration-700 ease-in-out "
+        (onClick)="spinWheel()"
+      ></app-button>
+      <app-button
+        *ngIf="(currentScreen | async) === 'last'"
+        variant="primaryTwo"
+        label="Start Quiz"
+        className=" hover:scale-110 transition duration-700 ease-in-out ml-3"
+        (onClick)="startGame()"
+
+      ></app-button>
+    </div>
+  </div>
 </app-wrapper>

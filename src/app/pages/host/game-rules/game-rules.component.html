@@ -1,1 +1,52 @@
-<p>game-rules works!</p>
+<app-wrapper>
+  <div class="mt-14 md:mt-20 flex flex-col justify-start items-center gap-6">
+    <div class="lg:w-[150px] w-[100px] h-fit relative flex items-center justify-center">
+      <img src="../../../../assets/images/Rules.png" class="w-full" />
+    </div>
+    <div
+      class="border-[2px] border-transparent rounded-lg px-10 md:px-20 py-2 md:py-5 shadow-inner shadow-gray-400 bg-slate-100 max-w-[80%] md:max-w-[70%]"
+    >
+      <ul
+        class="flex flex-col gap-6 my-1 md:my-3 *:flex *:items-center *:gap-3 *:lg:text-lg *:text-xs"
+      >
+        <li>
+          <span class="max-w-[50px] flex-shrink-0"
+            ><img src="../../../../assets/images/Diamond.png" class="" /></span
+          ><span>Each participant answers 5 questions </span>
+        </li>
+        <li>
+          <span class="max-w-[50px] flex-shrink-0"
+            ><img src="../../../../assets/images/Diamond.png" class="" /></span
+          ><span
+            >Participants must give a clear answer before the timer runs out
+          </span>
+        </li>
+        <li>
+          <span class="max-w-[50px] flex-shrink-0"
+            ><img src="../../../../assets/images/Diamond.png" class="" /></span
+          ><span
+            >Each correctly answered question will give the participant a chance
+            to pick a prize randomly</span
+          >
+        </li>
+        <li>
+          <span class="max-w-[50px] flex-shrink-0"
+            ><img src="../../../../assets/images/Diamond.png" class="" /></span
+          ><span
+            >The participants goes home with the total cash prize won in the
+            selection stage
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flex items-center justify-center mt-2 md:mt-4">
+      <app-button
+        variant="primary"
+        label="Continue"
+        className=" hover:scale-110 transition duration-700 ease-in-out "
+        (onClick)="nextPage()"
+      ></app-button>
+    </div>
+  </div>
+</app-wrapper>
