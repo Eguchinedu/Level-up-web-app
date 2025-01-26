@@ -1,1 +1,48 @@
-<p>quiz-summary works!</p>
+<app-wrapper>
+  <div
+    class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
+  >
+    <div>
+      <h1 class="jungle-font text-secondary004 text-4xl uppercase">USERNAME</h1>
+    </div>
+    <ul class="flex flex-col gap-3 w-full items-center justify-center">
+      <!-- summary list -->
+      <li
+        *ngFor="let quiz of quizSummary; let i = index"
+        [class]="getClass(quiz)"
+        #summaryCard
+        class="flex items-center justify-between gap-9 px-4 py-4 rounded-2xl w-full max-w-[300px] text-white border-slate-200 border-[3px] shadow-inner hover:scale-110 transform transition-transform duration-300 ease-in-out"
+      >
+        <div
+          class="text-base jungle-font px-[8px] rounded-md drop-shadow-md"
+          [class]="quiz === 'correct' ? 'bg-buttonGd004' : 'bg-buttonGd006'"
+        >
+          <p>
+            <span>{{ i + 1 }}</span>
+          </p>
+        </div>
+        <div class="text-xl flex-1 jungle-font tracking-wider">
+          <p>{{ quiz }}</p>
+        </div>
+        <div
+          *ngIf="quiz !== 'wrong'"
+          class="self-end flex items-end bg-buttonGd002 p-1 rounded-md"
+        >
+          <a
+            routerLink="/host/prize-selection"
+            class="text-xs cursor-pointer drop-shadow-xl outline-4 shadow"
+            >Select prize</a
+          >
+        </div>
+      </li>
+    </ul>
+    <div class="flex items-center justify-center mt-2">
+      <app-button
+        variant="primary"
+        label="Continue"
+        className=" hover:scale-110 transition duration-700 ease-in-out "
+        (onClick)="navigateToGameSummary()"
+      ></app-button>
+    </div>
+  </div>
+</app-wrapper>

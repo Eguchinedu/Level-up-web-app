@@ -1,0 +1,86 @@
+<div
+  class="fixed w-full h-full bg-[rgba(0,0,0,0.5)] z-50 flex items-center justify-center top-0 left-0"
+  [ngClass]="showModal ? 'opacity-100 ' : ' opacity-0  pointer-events-none'"
+>
+  <canvas
+    id="confettiCanvas"
+    class="absolute top-0 left-0 w-full h-full"
+  ></canvas>
+
+  <!-- card front -->
+  <div
+    class="bg-purpleGd border-[2px] border-white relative rounded-lg modal-box max-w-[270px] min-h-[313px] w-full mx-5 p-5 transition-transform duration-500 ease-in-out"
+    [class]="isFlipped ? 'flipped' : ''"
+  >
+    <div
+      class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col text-center gap-2 "
+      
+    >
+      <div
+        class="p-2 rounded-lg text-white text-outline font-bold bg-buttonGd001 h-20 w-20 border-[#114848] flex items-center justify-center cursor-pointer relative"
+      >
+        <img
+          src="../../../../assets/images/btn_elipse_one.png"
+          alt=""
+          class="absolute w-[13px] h-[6px] top-1 right-1 rotate-12"
+        />
+        <img
+          src="../../../../assets/images/btn_elipse_two.png"
+          alt=""
+          class="absolute w-[7px] h-[4px] top-1 right-5 rotate-12"
+        />
+        <p class="text-4xl">{{ boxNumber }}</p>
+      </div>
+      <div>
+        <p class="text-white text-sm mt-4">
+          Are you sure you want to select this box?
+        </p>
+      </div>
+      <div class="text-white grid grid-cols-2 w-full mt-5">
+        <button
+          class="w-full col-span-1 hover:text-button001"
+          (click)="handleNoClick()"
+        >
+          No
+        </button>
+        <button
+          class="w-full col-span-1 hover:text-button001"
+          (click)="handleYesClick()"
+        >
+          Yes
+        </button>
+      </div>
+    </div>
+    <div
+      class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col text-center gap-2 "
+     
+    >
+      <div class="w-[120px] h-fit">
+        <img
+          src="../../../../../assets/images/Logo.png"
+          alt="logo"
+          class="w-full object-cover"
+        />
+      </div>
+      <div class="w-[140px] h-fit">
+        <img
+          src="../../../../../assets/images/coin.png"
+          alt="coin"
+          class="w-full object-cover"
+        />
+      </div>
+      <div>
+        <p class="text-white text-xl mt-1">N10,000</p>
+        <p class="text-button001 text-sm mt-1">won</p>
+      </div>
+      <div class="flex items-center justify-center mt-2">
+        <app-button
+          variant="primary"
+          label="Continue"
+          className=" hover:scale-110 transition duration-700 ease-in-out "
+          (click)="closeModal()"
+        ></app-button>
+      </div>
+    </div>
+  </div>
+</div>
