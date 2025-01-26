@@ -1,0 +1,19 @@
+.modal-box {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.modal-box.flipped {
+  transform: rotateY(180deg);
+}
+
+.modal-box > div {
+  backface-visibility: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.modal-box > div:nth-child(2) {
+  transform: rotateY(180deg);
+}

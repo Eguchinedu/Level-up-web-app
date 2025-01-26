@@ -1,6 +1,7 @@
 import { Component, effect, ElementRef, ViewChild } from '@angular/core';
 import { QuestionList } from '../../../core/interfaces/questionList';
 import { animate } from 'motion';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-questions',
@@ -51,6 +52,8 @@ export class QuestionsComponent {
   showSuccessModal: boolean = false;
   showFailModal: boolean = false;
   isDisabled: boolean = true;
+  constructor(private _router: Router) {}
+
   @ViewChild('count', { static: false }) count!: ElementRef;
 
   reveal() {
@@ -65,8 +68,12 @@ export class QuestionsComponent {
     this.revealAnswer = false;
 
     setTimeout(() => {
-      this.currentIndex++;
-      this.animateTimer();
+      if (this.currentIndex !== this.questionList.length - 1) {
+        this.currentIndex++;
+        this.animateTimer();
+      } else {
+        this._router.navigate(['/host/quiz-summary']);
+      }
     }, 700);
   }
 

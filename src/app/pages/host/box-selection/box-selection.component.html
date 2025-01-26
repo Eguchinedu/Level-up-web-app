@@ -1,1 +1,43 @@
-<p>box-selection works!</p>
+<app-wrapper>
+  <div
+    class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
+  >
+    <div>
+      <h1 class="jungle-font text-secondary004 text-4xl uppercase">
+        Prize selection
+      </h1>
+    </div>
+    <div class="flex justify-between w-full max-w-[80%] text-sm text-gray-500">
+      <p>&#64;username</p>
+      <p>4 selections left</p>
+    </div>
+    <ul
+      class="grid grid-cols-10 w-full max-w-[70%] gap-6 overflow-scroll scrollbar-hidden p-4"
+    >
+      <li
+        *ngFor="let box of boxes; let i = index"
+        class="p-2 rounded-lg text-white text-outline font-bold bg-buttonGd001 h-10 w-10 border-[#114848] flex items-center justify-center cursor-pointer relative"
+        (click)="openBox(box)"
+        #prizebox
+      >
+        <img
+          src="../../../../assets/images/btn_elipse_one.png"
+          alt=""
+          class="absolute w-[8px] h-[3px] top-1 right-1 rotate-12"
+        />
+        <img
+          src="../../../../assets/images/btn_elipse_two.png"
+          alt=""
+          class="absolute w-[4px] h-[2px] top-1 right-3 rotate-12"
+        />
+        {{ box }}
+      </li>
+    </ul>
+  </div>
+</app-wrapper>
+
+<app-prize-modal
+  [showModal]="showPrizeModal"
+  [boxNumber]="currentBox"
+  (close)="closePrizeModal()"
+></app-prize-modal>

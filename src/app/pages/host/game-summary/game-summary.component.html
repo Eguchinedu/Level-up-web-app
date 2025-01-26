@@ -1,1 +1,55 @@
-<p>game-summary works!</p>
+<app-wrapper>
+  <div
+    class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
+  >
+    <canvas
+    id="confettiCanvas"
+    class="absolute top-0 left-0 w-full h-full"
+  ></canvas>
+    <div>
+      <h1 class="jungle-font text-secondary004 text-4xl uppercase">Congratulations</h1>
+    </div>
+
+    <div class="border-[5px] rounded-xl border-slate-100 text-primary001 bg-primaryGd002
+     w-full max-w-[250px] py-4 font-semibold text-center">
+        <p>&#64;username</p>
+      </div>
+
+         <div
+      class=" flex flex-col justify-center items-center mt-20 relative"
+      #content_one
+    >
+      <div class="flex relative items-center justify-center">
+        <img
+          src="../../../../assets/images/coin.png"
+          alt="Coin"
+          class="w-40 h-32"
+          #coin_one
+        />
+        <img
+          src="../../../../assets/images/trophy.png"
+          alt="Trophy"
+          class="w-80 h-72 absolute -bottom-10"
+          #trophy
+        />
+        <img
+          src="../../../../assets/images/coin.png"
+          alt="Coin_2"
+          class="w-40 h-32"
+          #coin_two
+        />
+      </div>
+
+      <p class="text-4xl absolute text-white mt-2 font-bold top-1/2 shadow">N200,000</p>
+    </div>
+   
+    <div class="flex items-center justify-center mt-2">
+      <app-button
+        variant="primary"
+        label="Continue"
+        className=" hover:scale-110 transition duration-700 ease-in-out "
+        (onClick)="endGame()"
+      ></app-button>
+    </div>
+  </div>
+</app-wrapper>
