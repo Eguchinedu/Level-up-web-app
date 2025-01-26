@@ -1,11 +1,6 @@
 <div
   class="fixed w-full h-full bg-[rgba(0,0,0,0.5)] z-50 flex items-center justify-center top-0 left-0"
-  [ngClass]="
-    showModal
-      ? 'opacity-100 '
-      : ' opacity-0  pointer-events-none'
-  "
-  (click)="closeModal()"
+  [ngClass]="showModal ? 'opacity-100 ' : ' opacity-0  pointer-events-none'"
 >
   <canvas
     id="confettiCanvas"
@@ -14,10 +9,31 @@
 
   <!-- card -->
   <div
-    class="bg-white relative p-5 rounded-lg flex items-center justify-center flex-col text-center modal-box max-w-[350px] gap-2 w-full mx-5 transition-opacity duration-300 ease-in-out"
+    class="bg-purpleGd border-[2px] border-white relative p-5 rounded-lg flex items-center justify-center flex-col text-center modal-box max-w-[270px] min-h-[313px] gap-2 w-full mx-5 transition-opacity duration-300 ease-in-out"
     #card
-   
   >
-    Correct!
+    <div class="w-[150px] h-fit">
+      <img
+        src="../../../../../assets/images/greatjob.png"
+        alt="greatjob"
+        class="w-full object-cover"
+      />
+    </div>
+    <div class="w-[100px] h-fit">
+      <img
+        src="../../../../../assets/images/fist001.png"
+        alt="fist001"
+        class="w-full object-cover"
+      />
+    </div>
+    <div><p class="text-white text-sm">You're on a row!</p></div>
+    <div class="flex items-center justify-center mt-2 md:mt-4">
+      <app-button
+        variant="primary"
+        label="Continue"
+        className=" hover:scale-110 transition duration-700 ease-in-out "
+        (click)="closeModal()"
+      ></app-button>
+    </div>
   </div>
 </div>

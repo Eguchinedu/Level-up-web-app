@@ -1,5 +1,6 @@
-import { Component, effect } from '@angular/core';
+import { Component, effect, ElementRef, ViewChild } from '@angular/core';
 import { QuestionList } from '../../../core/interfaces/questionList';
+import { animate } from 'motion';
 
 @Component({
   selector: 'app-questions',
@@ -49,6 +50,8 @@ export class QuestionsComponent {
   revealAnswer: boolean = false;
   showSuccessModal: boolean = false;
   showFailModal: boolean = false;
+  isDisabled: boolean = true;
+  @ViewChild('count', { static: false }) count!: ElementRef;
 
   reveal() {
     if (this.revealAnswer) {
@@ -63,25 +66,64 @@ export class QuestionsComponent {
 
     setTimeout(() => {
       this.currentIndex++;
+      this.animateTimer();
     }, 700);
   }
 
-  correctAnswer(){
-    this.showSuccessModal = true
+  ngAfterViewInit(): void {
+    this.animateTimer();
   }
-  wrongAnswer(){
-    this.showFailModal = true
+
+  animateTimer() {
+    let current = 9;
+    const duration = 1000;
+    this.isDisabled = true;
+
+    const interval = setInterval(() => {
+      if (current < 0) {
+        clearInterval(interval);
+        this.isDisabled = false;
+        return;
+      }
+
+      this.updateCountdown(current);
+      current--;
+    }, duration);
+  }
+
+  updateCountdown(value: number) {
+    const element = this.count.nativeElement;
+    animate(
+      element,
+      {
+        transform: ['translateY(-100%)', 'translateY(0)'],
+      },
+      {
+        duration: 0.3,
+        ease: 'easeInOut',
+        onComplete: () => {
+          element.textContent = value.toString();
+          element.style.transform = 'translateY(0)';
+        },
+      }
+    );
+  }
+  correctAnswer() {
+    this.showSuccessModal = true;
+  }
+  wrongAnswer() {
+    this.showFailModal = true;
   }
 
   getQuestionClass(question: QuestionList, index: number) {
     if (question.isCorrect === true) {
-      return `bg-green-100`;
+      return `bg-[#7DA08B] text-[#326947]`;
     } else if (this.currentIndex === index) {
-      return `bg-blue-100 scale-110`;
+      return `bg-primary003 scale-125`;
     } else if (question.isCorrect === false && question.isAnswered === true) {
-      return `bg-red-100`;
+      return `bg-[#A88282] text-[#761A1A]`;
     }
-    return `bg-gray-100`;
+    return `bg-[#D9D9D9] text-[#ACACAC]`;
   }
 
   closeSuccessModal() {

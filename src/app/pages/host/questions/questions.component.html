@@ -9,7 +9,7 @@
     <div class="flex items-center gap-10">
       <p
         *ngFor="let question of questionList; let i = index"
-        class="py-2 px-3 border-[2px] rounded-lg"
+        class="py-1 px-3 border-[2px] border-transparent rounded-lg text-white"
         [ngClass]="getQuestionClass(question, i)"
       >
         <span>{{ i + 1 }}</span>
@@ -18,7 +18,7 @@
 
     <div class="grid grid-cols-5 w-full">
       <div
-        class="flex flex-col items-center justify-center transition duration-700 ease-in-out"
+        class="flex flex-col items-center justify-center transition duration-700 ease-in-out w-full"
         [ngClass]="
           revealAnswer ? 'col-span-3 -translate-x-10' : 'col-span-full'
         "
@@ -26,12 +26,32 @@
         <div>
           <p class="text-2xl">{{ questionList[currentIndex].question }}</p>
         </div>
+        <div
+          class="flex items-center gap-4 px-3 py-2 rounded-lg border-[2px ] border-slate-100 bg-timerGd text-white text-center my-3 timer"
+        >
+          <div class="flex flex-col gap-2">
+            <p class="text-4xl"><span>00</span></p>
+            <p class="text-[8px]">MINUTES</p>
+          </div>
+          <div class="flex flex-col gap-2 relative overflow-hidden">
+            <p class="text-4xl relative flex items-center">
+              <span>0</span
+              ><span
+                #count
+                class="block transform translate-y-0 transition-transform duration-300"
+                >0</span
+              >
+            </p>
+            <p class="text-[8px]">SECONDS</p>
+          </div>
+        </div>
 
         <div class="flex items-center justify-center mt-2 md:mt-4">
           <app-button
             variant="primary"
             [label]="revealAnswer ? 'Next' : 'Reveal Answer'"
             className=" hover:scale-110 transition duration-700 ease-in-out "
+            [isDisabled]="isDisabled"
             (onClick)="reveal()"
           ></app-button>
         </div>
@@ -63,7 +83,6 @@
             <button
               class="border-red-400 bg-white border-[2px] rounded-lg w-full p-2 hover:bg-red-50"
               (click)="wrongAnswer()"
-
             >
               Wrong
             </button>

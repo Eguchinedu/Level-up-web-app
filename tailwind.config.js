@@ -43,7 +43,8 @@ module.exports = {
         buttonGd003:
           "linear-gradient(0deg, #D9D9D9, #D9D9D9),linear-gradient(353.32deg, #21DFEB 2.63%, #35BDF0 39.09%, #5692FA 79.5%, #675CFF 100.88%),linear-gradient(357.04deg, #ED3BA4 -54.79%, #EE6F60 -50.68%, #6E55BE 26.61%, #4B34A6 66.91%, #E46B44 98.83%)",
         purpleGd:
-          "linear-gradient(0deg, #BBC2F7, #BBC2F7),linear-gradient(355.59deg, rgba(122, 135, 240, 0.51) 49.25%, rgba(255, 255, 255, 0.1173) 165.78%),linear-gradient(180deg, #F0FBFB 0%, #C1F0F0 100%)",
+          "linear-gradient(355.59deg, rgba(122, 135, 240, 0.51) 49.25%, rgba(255, 255, 255, 0.1173) 165.78%),linear-gradient(180deg, #F0FBFB 0%, #C1F0F0 100%)",
+          timerGd: "linear-gradient(180deg, #B7B7B7 0%, #141414 100%)"
       },
       animation: {
         spinlight: "spinlight 5s linear infinite",
