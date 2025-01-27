@@ -24,7 +24,7 @@
         "
       >
         <div>
-          <p class="text-lg lg:text-2xl">{{ questionList[currentIndex].question }}</p>
+          <p class="text-lg lg:text-2xl break-words">{{ questionList[currentIndex].question }}</p>
         </div>
         <div
           class="flex items-center gap-4 px-1 lg:px-3 py-2 rounded-lg border-[2px ] border-slate-100 bg-timerGd text-white text-center my-3 timer"
@@ -57,7 +57,7 @@
         </div>
       </div>
       <div
-        class="lg:col-span-2 col-span-full place-items-center transition duration-700 ease-in-out"
+        class="lg:col-span-2 col-span-full  transition duration-700 ease-in-out flex items-center justify-center"
         [ngClass]="
           revealAnswer
             ? 'opacity-100 translate-y-0'
