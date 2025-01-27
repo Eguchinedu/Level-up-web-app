@@ -31,6 +31,8 @@ export class PrizeModalComponent {
     this._router.navigate(['/host/quiz-summary']);
   }
 
+
+
   @ViewChild('card', { static: false }) card!: ElementRef;
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -50,7 +52,9 @@ export class PrizeModalComponent {
   }
 
   handleNoClick(): void {
-    this.closeModal();
+    this.isFlipped = false;
+
+    this.close.emit();
   }
   animateCard() {
     animate(

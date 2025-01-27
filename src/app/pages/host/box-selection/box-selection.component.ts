@@ -32,7 +32,7 @@ export class BoxSelectionComponent {
       { opacity: [0, 1], y: [40, 0] },
       {
         duration: 0.4,
-        delay: stagger(0.2),
+        delay: stagger(0.05),
         ease: 'easeInOut',
       }
     );

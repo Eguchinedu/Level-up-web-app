@@ -6,35 +6,35 @@
            <h1 class="jungle-font text-secondary004 text-4xl uppercase">Quiz</h1>
     </div>
 
-    <div class="flex items-center gap-10">
+    <div class="flex items-center gap-4 lg:gap-10">
       <p
         *ngFor="let question of questionList; let i = index"
-        class="py-1 px-3 border-[2px] border-transparent rounded-lg text-white"
+        class="py-1 px-2 lg:px-3 border-[2px] border-transparent rounded-lg text-white text-xs lg:text-sm"
         [ngClass]="getQuestionClass(question, i)"
       >
         <span>{{ i + 1 }}</span>
       </p>
     </div>
 
-    <div class="grid grid-cols-5 w-full">
+    <div class="grid grid-cols-5 w-full gap-2 lg:gap-0">
       <div
-        class="flex flex-col items-center justify-center transition duration-700 ease-in-out w-full"
+        class="flex flex-col items-center justify-center transition duration-700 ease-in-out w-full text-center"
         [ngClass]="
-          revealAnswer ? 'col-span-3 -translate-x-10' : 'col-span-full'
+          revealAnswer ? 'lg:col-span-3 col-span-full lg:-translate-x-5' : 'col-span-full'
         "
       >
         <div>
-          <p class="text-2xl">{{ questionList[currentIndex].question }}</p>
+          <p class="text-lg lg:text-2xl">{{ questionList[currentIndex].question }}</p>
         </div>
         <div
-          class="flex items-center gap-4 px-3 py-2 rounded-lg border-[2px ] border-slate-100 bg-timerGd text-white text-center my-3 timer"
+          class="flex items-center gap-4 px-1 lg:px-3 py-2 rounded-lg border-[2px ] border-slate-100 bg-timerGd text-white text-center my-3 timer"
         >
           <div class="flex flex-col gap-2">
-            <p class="text-4xl"><span>00</span></p>
-            <p class="text-[8px]">MINUTES</p>
+            <p class="text-lg lg:text-4xl"><span>00</span></p>
+            <p class="text-[5px] lg:text-[8px]">MINUTES</p>
           </div>
           <div class="flex flex-col gap-2 relative overflow-hidden">
-            <p class="text-4xl relative flex items-center">
+            <p class="text-lg lg:text-4xl relative flex items-center">
               <span>0</span
               ><span
                 #count
@@ -42,7 +42,7 @@
                 >0</span
               >
             </p>
-            <p class="text-[8px]">SECONDS</p>
+            <p class="text-[5px] lg:text-[8px]">SECONDS</p>
           </div>
         </div>
 
@@ -57,7 +57,7 @@
         </div>
       </div>
       <div
-        class="col-span-2 transition duration-700 ease-in-out"
+        class="lg:col-span-2 col-span-full place-items-center transition duration-700 ease-in-out"
         [ngClass]="
           revealAnswer
             ? 'opacity-100 translate-y-0'
@@ -65,14 +65,14 @@
         "
       >
         <div
-          class="border-[2px] border-transparent rounded-lg px-4 py-4 shadow-inner shadow-gray-400 bg-slate-100 max-w-[80%] md:max-w-[70%] flex flex-col gap-4"
+          class="border-[2px] border-transparent rounded-lg p-2 lg:p-4 shadow-inner shadow-gray-400 bg-slate-100 w-[80%] md:max-w-[70%] flex flex-col gap-2 lg:gap-4"
         >
           <p
             *ngFor="
               let answer of questionList[currentIndex].answers;
               let i = index
             "
-            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-sm font-medium"
+            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
           >
             <span>
               {{ answer }}
@@ -81,13 +81,13 @@
 
           <div class="flex items-center gap-4 justify-center">
             <button
-              class="border-red-400 bg-white border-[2px] rounded-lg w-full p-2 hover:bg-red-50"
+              class="border-red-400 bg-white border-[2px] rounded-lg w-full text-[8px] lg:text-sm p-2 hover:bg-red-50"
               (click)="wrongAnswer()"
             >
               Wrong
             </button>
             <button
-              class="border-green-400 hover:bg-green-100 bg-white border-[2px] rounded-lg w-full p-2"
+              class="border-green-400 hover:bg-green-100 bg-white border-[2px] text-[8px] lg:text-sm rounded-lg w-full p-2"
               (click)="correctAnswer()"
             >
               Correct
