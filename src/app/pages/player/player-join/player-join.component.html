@@ -1,1 +1,112 @@
-<p>player-join works!</p>
+<!-- bg to change from bg-primaryGd to bg-secondaryGd -->
+<div
+  #background
+  class="h-screen w-full bg-primaryGd flex items-start justify-center relative overflow-hidden"
+>
+  <!-- Radial Burst -->
+  <div
+    class="absolute inset-0 w-[100vw] h-[100vh] bg-lightburst animate-pulse overflow-hidden"
+    style="transform-origin: center center; will-change: transform"
+  ></div>
+
+  <!-- Center Content 1 -->
+  <div class="flex flex-col justify-center items-center z-10 mt-20 w-full">
+    <div class="h-[150px] w-[250px]">
+      <img
+        src="../../../../assets/images/Logo.png"
+        alt="logo"
+        class="w-full"
+        #logo
+      />
+    </div>
+
+    <!-- first animation coin to slide in from left and right while thophy fades in the this whole section to fade out after 3secs -->
+    <div class=" ">
+      <h1 class="text-white text-4xl jungle-font">Enter Today's Quiz</h1>
+
+      <p class="text-white text-sm text-outline font-semibold">
+        {{ todayDate | dateSuffix }}
+      </p>
+    </div>
+    <!-- second animation to fade in  -->
+    <div *ngIf="isGameToday" class="relative min-h-[150px] mt-10 w-full">
+      <form
+        action=""
+        [formGroup]="joinForm"
+        (ngSubmit)="submitForm()"
+        class="absolute inset-0 flex flex-col items-center justify-center transition duration-500 ease-in-out h-full"
+        [ngClass]="
+          isSubmitted
+            ? 'opacity-0 -translate-x-10 pointer-events-none'
+            : ' opacity-100 translate-x-0 flex-1 '
+        "
+      >
+        <div class="flex flex-col gap-2">
+          <label for="handle" class="text-white text-sm">IG Handle</label>
+          <input
+            type="text"
+            name="handle"
+            id="handle"
+            formControlName="handle"
+            placeholder="@username"
+            class="border-[#C8F0FD] border-[1px] bg-[#7ec4f7] p-2 rounded-lg placeholder:text-black placeholder:text-[10px]"
+          />
+        </div>
+
+        <div class="mt-10 max-w-[100px] flex items-center justify-center">
+          <app-button
+            label="Submit"
+            type="submit"
+            variant="primary"
+            className="animate-bounce"
+          >
+          </app-button>
+        </div>
+      </form>
+      <div
+        class="absolute inset-0 flex flex-col justify-center items-center transition duration-500 ease-in-out h-full mt-2"
+        [ngClass]="
+          isSubmitted
+            ? 'opacity-100 translate-x-0 '
+            : ' opacity-0 translate-x-10 pointer-events-none'
+        "
+      >
+        <div class="w-[230px] h-fit">
+          <img
+            src="../../../../assets/images/thumbs-up.png"
+            alt="thumbs"
+            class="w-full"
+          />
+        </div>
+        <div class="font-medium text-base text-white text-center max-w-[200px]">
+          <p class="w-full">
+            You have entered today’s quiz. Watch the draw on IG live to confirm
+            your selection
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="!isGameToday"
+      class="mt-4 flex flex-col items-center justify-center"
+      #noshow
+    >
+      <div class="w-[150px] h-fit flex items-center justify-center">
+        <img
+          src="../../../../assets/images/no-game.png"
+          alt="no_game"
+          class="w-full object-cover"
+        />
+      </div>
+
+      <div class="max-w-[200px] text-center text-white text-sm">
+        <p>
+          No game show entry at the moment, follow
+          <span class="underline"> &#64;levelupgameshow </span> on IG to catch
+          the next one
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
