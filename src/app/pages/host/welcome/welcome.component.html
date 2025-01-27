@@ -1,7 +1,7 @@
 <!-- bg to change from bg-primaryGd to bg-secondaryGd -->
 <div
   #background
-  class="h-screen w-full flex items-start justify-center relative overflow-hidden "
+  class="h-[100dvh] w-full flex items-start justify-center relative overflow-hidden "
 >
   <!-- Radial Burst -->
   <div
@@ -51,10 +51,10 @@
     </div>
     <!-- second animation to fade in  -->
     <div
-      class="absolute inset-0 flex flex-col items-center justify-center gap-7"
+      class="absolute inset-0 flex flex-col items-center justify-center gap-5"
       #content_two
     >
-      <p class="text-white text-sm text-outline font-semibold">
+      <p class="text-white text-sm text-outline mt-3 font-semibold">
         {{ todayDate | dateSuffix }}
       </p>
       <div class="w-[360px] animate-pulse">
