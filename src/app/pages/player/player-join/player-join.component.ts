@@ -23,7 +23,7 @@ export class PlayerJoinComponent {
   @ViewChild('noshow', { static: false }) noshow!: ElementRef;
 
   ngOnInit(): void {
-    // this.isGameToday = false;
+    this.isGameToday = false;
   }
 
   ngAfterViewInit() {
