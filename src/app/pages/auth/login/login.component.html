@@ -1,0 +1,83 @@
+<!-- bg to change from bg-primaryGd to bg-secondaryGd -->
+<div
+  #background
+  class="h-screen w-full bg-primaryGd flex items-start justify-center relative overflow-hidden"
+>
+  <!-- Radial Burst -->
+  <div
+    class="absolute inset-0 w-[100vw] h-[100vh] bg-lightburst animate-pulse overflow-hidden"
+    style="transform-origin: center center; will-change: transform"
+  ></div>
+
+  <!-- Center Content 1 -->
+  <div class="flex flex-col justify-center items-center z-10 mt-20 w-full">
+    <div class="h-[150px] w-[250px]">
+      <img
+        src="../../../../assets/images/Logo.png"
+        alt="logo"
+        class="w-full"
+        #logo
+      />
+    </div>
+
+    <!-- first animation coin to slide in from left and right while thophy fades in the this whole section to fade out after 3secs -->
+    <div class=" ">
+      <h1 class="text-white text-4xl jungle-font">Login</h1>
+    </div>
+    <!-- second animation to fade in  -->
+    <div class="relative min-h-[150px] mt-10 w-full">
+      <form
+        action=""
+        [formGroup]="loginForm"
+        (ngSubmit)="submitForm()"
+        class="absolute inset-0 flex flex-col items-center justify-center transition duration-500 ease-in-out h-full"
+      >
+        <div class="flex flex-col gap-2">
+          <label for="email" class="text-white text-sm">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            formControlName="email"
+            class="border-[#C8F0FD] border-[1px] bg-[#7ec4f7] p-2 rounded-lg placeholder:text-black placeholder:text-[10px]"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label for="password" class="text-white text-sm">Password</label>
+          <div class="relative">
+            <input
+              [type]="passwordVisible ? 'text' : 'password'"
+              name="password"
+              id="password"
+              formControlName="password"
+              class="border-[#C8F0FD] border-[1px] bg-[#7ec4f7] p-2 rounded-lg placeholder:text-black placeholder:text-[10px]"
+            />
+            <span
+              class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+              (click)="togglePasswordVisibility()"
+            >
+              <i
+                class="bi"
+                [class.bi-eye]="!passwordVisible"
+                [class.bi-eye-slash]="passwordVisible"
+              ></i>
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center justify-center text-sm jungle-font mt-2">
+          <p>{{ errorMsg }}</p>
+        </div>
+
+        <div class="mt-10 max-w-[100px] flex items-center justify-center">
+          <app-button
+            [label]="isLoading ? 'please wait' : 'Login'"
+            type="submit"
+            variant="primary"
+            [isDisabled]="isLoading"
+          >
+          </app-button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

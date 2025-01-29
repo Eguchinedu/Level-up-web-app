@@ -1,7 +1,7 @@
 <!-- bg to change from bg-primaryGd to bg-secondaryGd -->
 <div
   #background
-  class="h-[100dvh] w-full flex items-start justify-center relative overflow-hidden "
+  class="h-[100dvh] w-full flex items-start justify-center relative overflow-hidden"
 >
   <!-- Radial Burst -->
   <div
@@ -66,15 +66,47 @@
       </div>
       <div>
         <p
-          class="text-white font-bold flex items-center justify-between gap-5 border-gray-300 border-[1px] rounded-2xl p-3 bg-slate-100 bg-opacity-20"
+          class="text-white font-bold flex items-center justify-between gap-5 border-gray-300 border-[1px] rounded-2xl p-3 bg-slate-100 bg-opacity-20 text-sm"
         >
-          <span>www.pickprizegs.com/live</span>
-          <span><i class="bi bi-copy"></i></span>
+          <span *ngIf="isLoading" class="animate-spin"
+            ><i class="bi bi-arrow-clockwise"></i
+          ></span>
+          <span *ngIf="!isLoading">
+            <span *ngIf="!episodeId">no url available</span>
+            <span *ngIf="episodeId"
+              >https://level-up-web-app.web.app/player/join-quiz/{{
+                episodeId
+              }}</span
+            >
+          </span>
+          <span (click)="copyToClipboard()" class="cursor-pointer"
+            ><i class="bi bi-copy"></i
+          ></span>
         </p>
+        <div
+          
+          class="flex items-center justify-center text-sm jungle-font mt-2  transition duration-300 ease-in-out"
+          [ngClass]="
+          copySuccess
+            ? 'opacity-100 translate-y-0'
+            : ' opacity-0 translate-y-30 pointer-events-none'
+        "
+        >
+          <p>Copied to clipboard!</p>
+        </div>
+        <div class="flex items-center justify-center text-sm jungle-font mt-2">
+          <p>{{ errorMsg }}</p>
+        </div>
       </div>
 
       <div class="mt-10">
-        <app-button label="Start" variant="primary"(onClick)="nextPage()" className="animate-bounce" > </app-button>
+        <app-button
+          label="Start"
+          variant="primary"
+          (onClick)="nextPage()"
+          className="animate-bounce"
+        >
+        </app-button>
       </div>
     </div>
   </div>

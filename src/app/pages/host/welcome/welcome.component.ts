@@ -1,6 +1,9 @@
 import { Component, ElementRef, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { animate } from 'motion';
+import { GameService } from '../../../core/services/game.service';
+import { Clipboard } from '@angular/cdk/clipboard';
+import { StorageService } from '../../../core/services/storage.service';
 
 @Component({
   selector: 'app-welcome',
@@ -9,7 +12,10 @@ import { animate } from 'motion';
 })
 export class WelcomeComponent {
   todayDate: Date = new Date();
-
+  episodeId!: string;
+  isLoading: boolean = false;
+  errorMsg!: string;
+  copySuccess = false;
   logo = viewChild.required<ElementRef>('logo');
   coin_one = viewChild.required<ElementRef>('coin_one');
   coin_two = viewChild.required<ElementRef>('coin_two');
@@ -18,9 +24,15 @@ export class WelcomeComponent {
   content_two = viewChild.required<ElementRef>('content_two');
   background = viewChild.required<ElementRef>('background');
 
-  constructor(private _router: Router) {}
+  constructor(
+    private _router: Router,
+    private _gameService: GameService,
+    private _storageService: StorageService,
+    private clipboard: Clipboard
+  ) {}
 
   ngOnInit() {
+    this.getEpisodeId();
     animate(
       this.logo().nativeElement,
       {
@@ -54,6 +66,35 @@ export class WelcomeComponent {
     );
   }
 
+  getEpisodeId() {
+    this._gameService.generateUrl().subscribe({
+      next: (response) => {
+        if (response.success === true) {
+          this.episodeId = response.data;
+        } else {
+          this.errorMsg = response.errorReason;
+        }
+      },
+      error: (err: Error) => {
+        console.error(err);
+      },
+    });
+  }
+
+  copyToClipboard() {
+    if (this.episodeId) {
+      const url = `https://level-up-web-app.web.app/player/join-quiz/${this.episodeId}`;
+      this.clipboard.copy(url);
+      this.copySuccess = true;
+
+      setTimeout(() => {
+        this.copySuccess = false;
+      }, 3000);
+    } else {
+      this.errorMsg = 'No URL available to copy.';
+    }
+  }
+
   ngAfterViewInit() {
     animate(
       this.background().nativeElement,
@@ -83,7 +124,12 @@ export class WelcomeComponent {
     );
   }
 
-  nextPage(){
-    this._router.navigate(['/host/pick-player']);
+  nextPage() {
+    if (this.episodeId) {
+      this._storageService.storeHostEpisodeId(this.episodeId);
+      this._router.navigate(['/host/pick-player']);
+    } else {
+      this.errorMsg = 'No episode Id found';
+    }
   }
 }

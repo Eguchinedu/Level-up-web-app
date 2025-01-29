@@ -2,6 +2,7 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { SharedModule } from '../../../shared/shared.module';
 import { Router } from '@angular/router';
 import { animate } from 'motion';
+import { StorageService } from '../../../core/services/storage.service';
 
 @Component({
   selector: 'app-page-not-found',
@@ -11,9 +12,19 @@ import { animate } from 'motion';
   styleUrl: './page-not-found.component.css',
 })
 export class PageNotFoundComponent {
-  constructor(private _router: Router) {}
+  role!: string | null;
+  playerEpisodeId!: string | null;
+  constructor(
+    private _router: Router,
+    private _storageService: StorageService
+  ) {}
 
   @ViewChild('notfound', { static: false }) notfound!: ElementRef;
+
+  ngOnInit(): void {
+    this.role = this._storageService.getPlayerRole();
+    this.playerEpisodeId = this._storageService.getPlayerEpisodeId() || '1';
+  }
 
   ngAfterViewInit() {
     this.animateNoShow();
@@ -34,6 +45,13 @@ export class PageNotFoundComponent {
   }
 
   backToQuiz() {
-    this._router.navigate(['/host/welcome']);
+    if (!this.role) return;
+    console.log(this.role)
+    if (this.role === 'host') {
+      this._router.navigate(['/host/welcome']);
+    }
+    if (this.role === 'player') {
+      this._router.navigate(['/player/join-quiz/', this.playerEpisodeId]);
+    }
   }
 }
