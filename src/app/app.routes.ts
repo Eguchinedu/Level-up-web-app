@@ -3,6 +3,7 @@ import { PageNotFoundComponent } from './pages/error/page-not-found/page-not-fou
 import { authGuard } from './core/guards/auth.guard';
 import { hostGuard } from './core/guards/host.guard';
 import { playerGuard } from './core/guards/player.guard';
+import { ErrorComponent } from './pages/error/error/error.component';
 
 export const routes: Routes = [
   {
@@ -24,6 +25,7 @@ export const routes: Routes = [
     // canActivate: [playerGuard],
   },
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
+  { path: 'error', component: ErrorComponent },
   { path: '404', component: PageNotFoundComponent },
   { path: '**', redirectTo: '/404' },
 ];

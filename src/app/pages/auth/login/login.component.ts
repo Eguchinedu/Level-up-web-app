@@ -39,6 +39,7 @@ export class LoginComponent {
 
   ngOnInit(): void {
     this._storageService.setPlayerRole('host');
+   
   }
 
   togglePasswordVisibility() {
