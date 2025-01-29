@@ -32,6 +32,9 @@ export class WelcomeComponent {
   ) {}
 
   ngOnInit() {
+    this._storageService.removeHostEpisodeId();
+    this._storageService.removeParticipantId();
+    localStorage.removeItem('quizState');
     this.getEpisodeId();
     animate(
       this.logo().nativeElement,
@@ -67,16 +70,21 @@ export class WelcomeComponent {
   }
 
   getEpisodeId() {
+    this.isLoading = true;
     this._gameService.generateUrl().subscribe({
       next: (response) => {
         if (response.success === true) {
           this.episodeId = response.data;
+          this.isLoading = false;
         } else {
           this.errorMsg = response.errorReason;
+          this.isLoading = false;
         }
       },
       error: (err: Error) => {
         console.error(err);
+        this.isLoading = false;
+        this.errorMsg = 'Failed to load episode id';
       },
     });
   }

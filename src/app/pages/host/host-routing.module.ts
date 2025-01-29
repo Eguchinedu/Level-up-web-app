@@ -8,6 +8,8 @@ import { QuestionsComponent } from './questions/questions.component';
 import { QuizSummaryComponent } from './quiz-summary/quiz-summary.component';
 import { BoxSelectionComponent } from './box-selection/box-selection.component';
 import { GameSummaryComponent } from './game-summary/game-summary.component';
+import { gameGuard } from '../../core/guards/game.guard';
+import { episodeGuard } from '../../core/guards/episode.guard';
 
 const routes: Routes = [
   {
@@ -15,18 +17,36 @@ const routes: Routes = [
     component: HostComponent,
     children: [
       { path: 'welcome', component: WelcomeComponent },
-      { path: 'pick-player', component:  UserSelectComponent },
-      { path: 'game-rules', component: GameRulesComponent },
-      { path: 'questions', component: QuestionsComponent },
-
-      { path: 'quiz-summary', component: QuizSummaryComponent },
       {
-        path: 'prize-selection',
+        path: 'pick-player',
+        component: UserSelectComponent,
+        canActivate: [episodeGuard],
+      },
+      {
+        path: 'game-rules',
+        component: GameRulesComponent,
+        canActivate: [gameGuard],
+      },
+      {
+        path: 'questions',
+        component: QuestionsComponent,
+        canActivate: [gameGuard],
+      },
+
+      {
+        path: 'quiz-summary',
+        component: QuizSummaryComponent,
+        canActivate: [gameGuard],
+      },
+      {
+        path: 'prize-selection/:quizId',
         component: BoxSelectionComponent,
+        canActivate: [gameGuard],
       },
       {
         path: 'game-summary',
         component: GameSummaryComponent,
+        canActivate: [gameGuard],
       },
       { path: '', redirectTo: 'welcome', pathMatch: 'full' },
     ],
@@ -35,6 +55,6 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class HostRoutingModule { }
+export class HostRoutingModule {}

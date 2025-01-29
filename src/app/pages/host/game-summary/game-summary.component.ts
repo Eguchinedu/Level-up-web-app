@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import confetti from 'canvas-confetti';
+import { ICalcTotalPrize } from '../../../core/interfaces/game';
+import { GameService } from '../../../core/services/game.service';
+import { StorageService } from '../../../core/services/storage.service';
 
 @Component({
   selector: 'app-game-summary',
@@ -8,14 +11,58 @@ import confetti from 'canvas-confetti';
   styleUrl: './game-summary.component.css',
 })
 export class GameSummaryComponent {
-  constructor(private _router: Router) {}
+  gameSummary!: ICalcTotalPrize;
+  isLoading: boolean = false;
+  errorMsg!: string;
+  episodeId!: string | null;
+  participantId!: string | null;
+  constructor(
+    private _router: Router,
+    private _storageService: StorageService,
+    private _gameService: GameService
+  ) {}
 
   endGame() {
     this._router.navigate(['/host/pick-player']);
+    this._storageService.removeParticipantId();
+    localStorage.removeItem('quizState');
   }
 
   ngOnInit(): void {
-    this.launchConfetti();
+    this.episodeId = this._storageService.getHostEpisodeId();
+    this.participantId = this._storageService.getParticipantId();
+
+    if (this.episodeId && this.participantId) {
+      this.getGameSummary();
+    } else {
+      this._router.navigate(['/host/welcome']);
+    }
+  }
+
+  getGameSummary() {
+    this.isLoading = true;
+    this._gameService
+      .calcTotalPrize({
+        episodeId: this.episodeId!,
+        participantId: this.participantId!,
+      })
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          if (response.success === true) {
+            this.gameSummary = response.data;
+            setTimeout(() => this.launchConfetti(), 0);
+
+            this.isLoading = false;
+          } else {
+            this.errorMsg = response.errorReason;
+            this.isLoading = false;
+          }
+        },
+        error: (err: Error) => {
+          this.errorMsg = 'Failed to retrieve game results';
+        },
+      });
   }
 
   launchConfetti(): void {

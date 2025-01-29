@@ -45,9 +45,22 @@ export class GameService {
     );
   }
 
-  getPrizes(episodeId: string): Observable<IGetPrizeRes[]> {
-    return this.http.get<IGetPrizeRes[]>(
-      environment.baseUrl + `${APIConstant.PRIZE.GET_PRIZE}${episodeId}`
+  getPrizes({
+    episodeId,
+    participantId,
+    quizId,
+  }: {
+    episodeId: string;
+    participantId: string;
+    quizId: string;
+  }): Observable<IGetPrizeRes> {
+    return this.http.post<IGetPrizeRes>(
+      environment.baseUrl + `${APIConstant.PRIZE.GET_PRIZE}`,
+      {
+        episodeId,
+        participantId,
+        quizId,
+      }
     );
   }
 

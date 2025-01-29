@@ -1,7 +1,20 @@
-import { Component, effect, ElementRef, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  effect,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { QuestionList } from '../../../core/interfaces/questionList';
 import { animate } from 'motion';
 import { Router } from '@angular/router';
+import { StorageService } from '../../../core/services/storage.service';
+import { GameService } from '../../../core/services/game.service';
+import {
+  IQuestions,
+  ISubmit,
+  ISubmitQuestions,
+} from '../../../core/interfaces/game';
 
 @Component({
   selector: 'app-questions',
@@ -9,52 +22,77 @@ import { Router } from '@angular/router';
   styleUrl: './questions.component.css',
 })
 export class QuestionsComponent {
-  questionList: QuestionList[] = [
-    {
-      id: '1',
-      question: 'Who is the president of the united states?',
-      answers: ['Trump', 'Donald Trump', 'President Trump'],
-      isCorrect: false,
-      isAnswered: false,
-    },
-    {
-      id: '2',
-      question: 'Who is the president of the Nigeria?',
-      answers: ['Tinubu', 'President Bola ahmed', 'B.A.T'],
-      isCorrect: false,
-      isAnswered: false,
-    },
-    {
-      id: '3',
-      question: 'What is the largest mammal?',
-      answers: ['Whale'],
-      isCorrect: false,
-      isAnswered: false,
-    },
-    {
-      id: '4',
-      question: 'What country is known as the country of love',
-      answers: ['Paris'],
-      isCorrect: false,
-      isAnswered: false,
-    },
-    {
-      id: '5',
-      question: 'What is the capital of Nigeria?',
-      answers: ['Abuja', 'Abj'],
-      isCorrect: false,
-      isAnswered: false,
-    },
-  ];
-
+  questionList!: IQuestions[];
+  answers: ISubmit[] = [];
   currentIndex: number = 0;
   revealAnswer: boolean = false;
   showSuccessModal: boolean = false;
   showFailModal: boolean = false;
   isDisabled: boolean = true;
-  constructor(private _router: Router) {}
+  isLoading: boolean = false;
+  errorMsg!: string;
+  episodeId!: string | null;
+  participantId!: string | null;
+  LoaderText!: string;
+
+  constructor(
+    private _router: Router,
+    private _storageService: StorageService,
+    private _gameService: GameService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   @ViewChild('count', { static: false }) count!: ElementRef;
+
+  ngOnInit(): void {
+    this.episodeId = this._storageService.getHostEpisodeId();
+    this.participantId = this._storageService.getParticipantId();
+
+    if (this.episodeId && this.participantId) {
+      this.getQuestions();
+    } else {
+      this._router.navigate(['/host/welcome']);
+    }
+
+    // const savedData = localStorage.getItem('quizState');
+    // if (savedData) {
+    //   const { savedIndex, savedAnswers } = JSON.parse(savedData);
+    //   this.currentIndex = savedIndex || 0;
+    //   this.answers = [...(savedAnswers || [])];
+
+    //   this.cdr.detectChanges();
+    // }
+  }
+
+  getQuestions() {
+    this.isLoading = true;
+    this.LoaderText = 'Getting Questions...';
+    this._gameService
+      .getQuestions({
+        episodeId: this.episodeId!,
+        participantId: this.participantId!,
+      })
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          if (response.success === true) {
+            this.questionList = response.data.questions || [];
+            this.animateTimer();
+            this.isLoading = false;
+            this.LoaderText = '';
+          } else {
+            this.errorMsg = response.errorReason;
+            this.isLoading = false;
+            this.LoaderText = '';
+          }
+        },
+        error: (err: Error) => {
+          this.isLoading = false;
+          this.errorMsg = 'Failed to fetch questions. Please try again later.';
+          this.LoaderText = '';
+        },
+      });
+  }
 
   reveal() {
     if (this.revealAnswer) {
@@ -64,21 +102,68 @@ export class QuestionsComponent {
     }
   }
 
+  updateAnswer(quizId: string, responseStatus: 1 | 2 | 3) {
+    const existingAnswer = this.answers.find((ans) => ans.quizId === quizId);
+
+    if (existingAnswer) {
+      existingAnswer.responseStatus = responseStatus;
+    } else {
+      this.answers.push({ quizId, responseStatus });
+    }
+  }
+
   nextQuestion() {
     this.revealAnswer = false;
 
     setTimeout(() => {
       if (this.currentIndex !== this.questionList.length - 1) {
         this.currentIndex++;
+
+        console.log(this.answers);
         this.animateTimer();
       } else {
-        this._router.navigate(['/host/quiz-summary']);
+        this.submitAnswers();
       }
     }, 700);
   }
 
-  ngAfterViewInit(): void {
-    this.animateTimer();
+  // saveState() {
+  //   const quizState = {
+  //     savedIndex: this.currentIndex,
+  //     savedAnswers: this.answers,
+  //   };
+  //   localStorage.setItem('quizState', JSON.stringify(quizState));
+  // }
+
+  submitAnswers() {
+    this.isLoading = true;
+    this.LoaderText = 'Submitting Answers...';
+    const data: ISubmitQuestions = {
+      episodeId: this.episodeId!,
+      participantId: this.participantId!,
+      answers: this.answers,
+    };
+
+    console.log(data);
+    this._gameService.submitAnswers(data).subscribe({
+      next: (response) => {
+        console.log(response);
+        if (response.success) {
+          this.isLoading = false;
+          this.LoaderText = '';
+          this._router.navigate(['/host/quiz-summary']);
+        } else {
+          this.errorMsg = response.errorReason;
+          this.isLoading = false;
+          this.LoaderText = '';
+        }
+      },
+      error: (err: Error) => {
+        this.errorMsg = 'Failed to submit answers. Please try again later.';
+        this.isLoading = false;
+        this.LoaderText = '';
+      },
+    });
   }
 
   animateTimer() {
@@ -116,20 +201,46 @@ export class QuestionsComponent {
     );
   }
   correctAnswer() {
+    const currentQuestion = this.questionList[this.currentIndex];
+    // currentQuestion.responseStatus = 2;
+
+    this.updateAnswer(currentQuestion.quizId, 2);
+
     this.showSuccessModal = true;
-  }
-  wrongAnswer() {
-    this.showFailModal = true;
+    // this.saveState();
   }
 
-  getQuestionClass(question: QuestionList, index: number) {
-    if (question.isCorrect === true) {
-      return `bg-[#7DA08B] text-[#326947]`;
-    } else if (this.currentIndex === index) {
-      return `bg-primary003 scale-125`;
-    } else if (question.isCorrect === false && question.isAnswered === true) {
-      return `bg-[#A88282] text-[#761A1A]`;
+  wrongAnswer() {
+    const currentQuestion = this.questionList[this.currentIndex];
+    // currentQuestion.responseStatus = 3;
+
+    this.updateAnswer(currentQuestion.quizId, 3);
+
+    this.showFailModal = true;
+    // this.saveState();
+  }
+
+  getButtonLabel() {
+    if (this.currentIndex === this.questionList.length - 1) {
+      return this.revealAnswer ? 'Finish' : 'Reveal Answer';
     }
+    return this.revealAnswer ? 'Next' : 'Reveal Answer';
+  }
+
+  getQuestionClass(question: IQuestions, index: number) {
+    const answer = this.answers.find((ans) => ans.quizId === question.quizId);
+    if (answer) {
+      if (answer.responseStatus === 2) {
+        return `bg-[#7DA08B] text-[#326947]`;
+      } else if (answer.responseStatus === 3) {
+        return `bg-[#A88282] text-[#761A1A]`;
+      }
+    }
+
+    if (this.currentIndex === index) {
+      return `bg-primary003 scale-125`;
+    }
+
     return `bg-[#D9D9D9] text-[#ACACAC]`;
   }
 

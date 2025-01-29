@@ -13,8 +13,7 @@
     [class]="isFlipped ? 'flipped' : ''"
   >
     <div
-      class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col text-center gap-2 "
-      
+      class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col text-center gap-2"
     >
       <div
         class="p-2 rounded-lg text-white text-outline font-bold bg-buttonGd001 h-20 w-20 border-[#114848] flex items-center justify-center cursor-pointer relative"
@@ -29,14 +28,14 @@
           alt=""
           class="absolute w-[7px] h-[4px] top-1 right-5 rotate-12"
         />
-        <p class="text-4xl">{{ boxNumber }}</p>
+        <p class="text-4xl">{{ box?.prizeNumber }}</p>
       </div>
       <div>
         <p class="text-white text-sm mt-4">
           Are you sure you want to select this box?
         </p>
       </div>
-      <div class="text-white grid grid-cols-2 w-full mt-5">
+      <div *ngIf="!isLoading" class="text-white grid grid-cols-2 w-full mt-5">
         <button
           class="w-full col-span-1 hover:text-button001"
           (click)="handleNoClick()"
@@ -50,10 +49,18 @@
           Yes
         </button>
       </div>
+      <div
+        *ngIf="isLoading"
+        class="flex items-center justify-center text-sm jungle-font mt-2 animate-pulse"
+      >
+        <p>please wait...</p>
+      </div>
+      <div class="flex items-center justify-center text-sm jungle-font mt-2">
+        <p>{{ errorMsg }}</p>
+      </div>
     </div>
     <div
-      class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col text-center gap-2 "
-     
+      class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col text-center gap-2"
     >
       <div class="w-[120px] h-fit">
         <img
@@ -70,7 +77,9 @@
         />
       </div>
       <div>
-        <p class="text-white text-xl mt-1">N10,000</p>
+        <p class="text-white text-xl mt-1">
+         {{ box?.prizeAmount ? (box.prizeAmount | formatCurrency) : '₦0' }}
+        </p>
         <p class="text-button001 text-sm mt-1">won</p>
       </div>
       <div class="flex items-center justify-center mt-2">
