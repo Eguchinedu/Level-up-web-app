@@ -51,13 +51,13 @@
     </div>
     <!-- second animation to fade in  -->
     <div
-      class="absolute inset-0 flex flex-col items-center justify-center gap-5"
+      class="absolute inset-0 flex flex-col items-center justify-center gap-5 px-2 mt-20 "
       #content_two
     >
       <p class="text-white text-sm text-outline mt-3 font-semibold">
         {{ todayDate | dateSuffix }}
       </p>
-      <div class="w-[360px] animate-pulse">
+      <div class="w-[260px] md:w-[360px] animate-pulse">
         <img
           src="../../../../assets/images/Start a New game show.png"
           alt="start_text"
@@ -66,7 +66,7 @@
       </div>
       <div>
         <p
-          class="text-white font-bold flex items-center justify-between gap-5 border-gray-300 border-[1px] rounded-2xl p-3 bg-slate-100 bg-opacity-20 text-sm"
+          class="text-white font-bold flex items-center justify-between gap-5 border-gray-300 border-[1px] rounded-2xl p-3 bg-slate-100 bg-opacity-20 text-xs"
         >
           <span *ngIf="isLoading" class="animate-spin"
             ><i class="bi bi-arrow-clockwise"></i
