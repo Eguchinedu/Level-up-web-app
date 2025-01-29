@@ -10,6 +10,8 @@ import {
 import { Router } from '@angular/router';
 import confetti from 'canvas-confetti';
 import { animate } from 'motion';
+import { IGetPrize } from '../../../../core/interfaces/game';
+import { GameService } from '../../../../core/services/game.service';
 
 @Component({
   selector: 'app-prize-modal',
@@ -18,11 +20,16 @@ import { animate } from 'motion';
 })
 export class PrizeModalComponent {
   @Input() showModal: boolean = false;
-  @Input() boxNumber!: number;
+  @Input() quizId!: string | null;
+  @Input() participantId!: string | null;
+  @Input() box!: IGetPrize;
+
   @Output() close = new EventEmitter<void>();
   isFlipped: boolean = false;
+  isLoading: boolean = false;
+  errorMsg!: string;
 
-  constructor(private _router: Router) {}
+  constructor(private _router: Router, private _gameService: GameService) {}
 
   closeModal() {
     this.isFlipped = false;
@@ -30,8 +37,6 @@ export class PrizeModalComponent {
     this.close.emit();
     this._router.navigate(['/host/quiz-summary']);
   }
-
-
 
   @ViewChild('card', { static: false }) card!: ElementRef;
 
@@ -44,17 +49,46 @@ export class PrizeModalComponent {
   }
 
   handleYesClick(): void {
-    this.isFlipped = true;
-
-    setTimeout(() => {
-      this.launchConfetti();
-    }, 1000);
+    this.pickPrize()
   }
 
   handleNoClick(): void {
     this.isFlipped = false;
 
     this.close.emit();
+  }
+
+  pickPrize() {
+    this.isLoading = true;
+    if(!this.box) return;
+    this._gameService
+      .pickPrize({
+        episodeId: this.box.episodeId,
+        participantId: this.participantId!,
+        quizId: this.quizId!,
+        prizeId: this.box.prizeId,
+      })
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          if (response.success === true) {
+            this.isFlipped = true;
+            setTimeout(() => {
+              this.launchConfetti();
+            }, 1000);
+
+            this.isLoading = false;
+          } else {
+            this.errorMsg = response.errorReason;
+            this.isLoading = false;
+          }
+        },
+        error: (err: Error) => {
+          this.errorMsg = 'Failed to pick prize box';
+            this.isLoading = false;
+
+        },
+      });
   }
   animateCard() {
     animate(

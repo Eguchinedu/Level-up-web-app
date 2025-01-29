@@ -1,9 +1,20 @@
 <app-wrapper>
   <div
+    *ngIf="isLoading"
+    class="w-full h-full flex flex-col justify-center mb-20 items-center gap-6"
+  >
+    <app-box-loader></app-box-loader>
+    <p class="text-2xl jungle-font mt-5 animate-pulse">Getting Results...</p>
+  </div>
+
+  <div
+    *ngIf="!isLoading && quizSummary && quizSummary.length > 0"
     class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
   >
     <div>
-      <h1 class="jungle-font text-secondary004 text-4xl uppercase">USERNAME</h1>
+      <h1 class="jungle-font text-secondary004 text-4xl uppercase">
+        {{ participantId || "username not found" }}
+      </h1>
     </div>
     <ul class="flex flex-col gap-3 w-full items-center justify-center">
       <!-- summary list -->
@@ -15,28 +26,35 @@
       >
         <div
           class="text-base jungle-font px-[8px] rounded-md drop-shadow-md"
-          [class]="quiz === 'correct' ? 'bg-buttonGd004' : 'bg-buttonGd006'"
+          [class]="
+            quiz.responseStatus === 2 ? 'bg-buttonGd004' : 'bg-buttonGd006'
+          "
         >
           <p>
             <span>{{ i + 1 }}</span>
           </p>
         </div>
         <div class="text-xl flex-1 jungle-font tracking-wider">
-          <p>{{ quiz }}</p>
+          <p *ngIf="quiz.responseStatus === 2">Correct</p>
+          <p *ngIf="quiz.responseStatus === 3">Wrong</p>
         </div>
         <div
-          *ngIf="quiz !== 'wrong'"
+          *ngIf="quiz.responseStatus === 2"
           class="self-end flex items-end bg-buttonGd002 p-1 rounded-md"
         >
           <a
-            routerLink="/host/prize-selection"
+            *ngIf="quiz.prizeAmount <= 0"
+            [routerLink]="['/host/prize-selection', quiz.quizId]"
             class="text-xs cursor-pointer drop-shadow-xl outline-4 shadow"
             >Select prize</a
           >
+          <p *ngIf="quiz.prizeAmount > 0">
+            {{ quiz.prizeAmount | formatCurrency }}
+          </p>
         </div>
       </li>
     </ul>
-    <div class="flex items-center justify-center md:mt-2">
+    <div class="flex items-center justify-center md:mt-2" *ngIf="canContinue">
       <app-button
         variant="primary"
         label="Continue"
@@ -44,5 +62,12 @@
         (onClick)="navigateToGameSummary()"
       ></app-button>
     </div>
+  </div>
+
+  <div
+    *ngIf="!isLoading && (!quizSummary || quizSummary?.length === 0)"
+    class="w-full flex flex-col justify-center items-center gap-6"
+  >
+    <p class="jungle-font text-3xl">{{ errorMsg }}</p>
   </div>
 </app-wrapper>

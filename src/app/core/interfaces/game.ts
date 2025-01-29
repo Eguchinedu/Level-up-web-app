@@ -34,7 +34,7 @@ export interface IGetParticipantsRes {
   totalParticipantsInEpisode: number;
 }
 
-export interface IGetPrizeRes {
+export interface IGetPrize {
   id: number;
   createdBy: string;
   createdDate: string;
@@ -45,6 +45,18 @@ export interface IGetPrizeRes {
   prizeNumber: number;
   prizeAmount: number;
   isSelected: boolean;
+}
+
+export interface IGetPrizeRes {
+  errorReason: string;
+  success: boolean;
+  data: {
+    episodeId: string;
+    participantId: string;
+    quizId: string;
+    selectionLeft: number;
+    prizes: IGetPrize[];
+  };
 }
 
 export interface IPickPrize {
@@ -63,14 +75,16 @@ export interface IPickPrizeRes {
   };
 }
 
+export interface ICalcTotalPrize {
+  participantId: string;
+  episodeId: string;
+  totalPrizeAmount: number;
+}
+
 export interface ICalcTotalPrizeRes {
   errorReason: string;
   success: boolean;
-  data: {
-    participantId: string;
-    episodeId: string;
-    totalPrizeAmount: number;
-  };
+  data: ICalcTotalPrize;
 }
 
 export interface IGetQuestions {

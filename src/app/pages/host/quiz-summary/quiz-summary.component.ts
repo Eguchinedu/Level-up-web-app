@@ -7,6 +7,9 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { animate, hover, stagger } from 'motion';
+import { ISelect } from '../../../core/interfaces/game';
+import { GameService } from '../../../core/services/game.service';
+import { StorageService } from '../../../core/services/storage.service';
 
 @Component({
   selector: 'app-quiz-summary',
@@ -14,22 +17,70 @@ import { animate, hover, stagger } from 'motion';
   styleUrl: './quiz-summary.component.css',
 })
 export class QuizSummaryComponent {
-  quizSummary: string[] = ['correct', 'wrong', 'correct', 'correct', 'correct'];
+  quizSummary: ISelect[] = [];
+  isLoading: boolean = false;
+  errorMsg!: string;
+  episodeId!: string | null;
+  participantId!: string | null;
+  
 
-  constructor(private _router: Router) {}
+  constructor(
+    private _router: Router,
+
+    private _storageService: StorageService,
+    private _gameService: GameService
+  ) {}
 
   @ViewChildren('summaryCard') summaryCards!: QueryList<ElementRef>;
 
-  getClass(text: string) {
-    if (text === 'correct') {
+  ngOnInit(): void {
+    this.episodeId = this._storageService.getHostEpisodeId();
+    this.participantId = this._storageService.getParticipantId();
+
+    if (this.episodeId && this.participantId) {
+      this.getQuizSummary();
+    } else {
+      this._router.navigate(['/host/welcome']);
+    }
+  }
+
+  getClass(quiz: ISelect) {
+    if (quiz.responseStatus === 2) {
       return `bg-buttonGd001`;
     }
 
     return `bg-buttonGd005`;
   }
 
-  ngAfterViewInit() {
-    setTimeout(() => this.animateSummaryCards(), 0);
+  // ngAfterViewInit() {
+  //   setTimeout(() => this.animateSummaryCards(), 0);
+  // }
+
+  getQuizSummary() {
+    this.isLoading = true;
+    this._gameService
+      .getQuestionPrizes({
+        episodeId: this.episodeId!,
+        participantId: this.participantId!,
+      })
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          if (response.success === true) {
+            this.quizSummary = response.data || [];
+          
+            setTimeout(() => this.animateSummaryCards(), 0);
+
+            this.isLoading = false;
+          } else {
+            this.errorMsg = response.errorReason;
+            this.isLoading = false;
+          }
+        },
+        error: (err: Error) => {
+          this.errorMsg = 'Failed to retrieve quiz results';
+        },
+      });
   }
 
   animateSummaryCards() {
@@ -50,13 +101,19 @@ export class QuizSummaryComponent {
       }
     );
     hover(elements, (element) => {
-      const animation = animate(element, { scale: 1.1 }, );
+      const animation = animate(element, { scale: 1.1 });
 
-      return () => animate(element, { scale: 1 }, );
+      return () => animate(element, { scale: 1 });
     });
   }
 
-  navigateToGameSummary(){
-    this._router.navigate(['/host/game-summary'])
+  get canContinue(): boolean {
+    return this.quizSummary
+      .filter((quiz) => quiz.responseStatus === 2) 
+      .every((quiz) => quiz.prizeAmount > 0); 
+  }
+
+  navigateToGameSummary() {
+    this._router.navigate(['/host/game-summary']);
   }
 }

@@ -11,15 +11,17 @@ import { animate } from 'motion';
 import { BehaviorSubject } from 'rxjs';
 import confetti from 'canvas-confetti';
 import { Router } from '@angular/router';
+import { GameService } from '../../../core/services/game.service';
+import { StorageService } from '../../../core/services/storage.service';
 
 @Component({
   selector: 'app-user-select',
   templateUrl: './user-select.component.html',
   styleUrls: ['./user-select.component.css'], // Note the correct property name: `styleUrls`
 })
-export class UserSelectComponent implements AfterViewInit {
+export class UserSelectComponent {
   isDisabled: boolean = true;
-
+  episodeId!: string | null;
   userList: any[] = [];
   userJoined: boolean = true;
   currentScreen = new BehaviorSubject<'first' | 'second' | 'third' | 'last'>(
@@ -28,9 +30,11 @@ export class UserSelectComponent implements AfterViewInit {
   usernames: string[] = ['zeus', 'john', 'mykes'];
 
   total = 0;
-
+  selectedPlayer!: string;
+  recentlyJoinedPlayer!: string;
   profileStack: string[] = [];
   maxProfiles = 2;
+  private updateInterval: any;
 
   @ViewChild('totalCount') totalCount!: ElementRef;
   @ViewChild('profilejoinone', { static: false }) profilejoinone!: ElementRef;
@@ -38,40 +42,91 @@ export class UserSelectComponent implements AfterViewInit {
   @ViewChild('profilejointhree', { static: false })
   profilejointhree!: ElementRef;
   @ViewChild('spinnerselect', { static: false }) spinnerselect!: ElementRef;
+  @ViewChild('profilename', { static: false }) profilename!: ElementRef;
 
   ngOnInit() {
-    setTimeout(() => {
-      this.currentScreen.next('second');
-      this.waitForanimateUserProfiles();
-    }, 4000);
+    this.episodeId = this._storageService.getHostEpisodeId();
+    this.getParticipants();
+
+    this.currentScreen.subscribe((screen) => {
+      if (screen === 'second') {
+        this.startAutoUpdate();
+      } else {
+        this.stopAutoUpdate();
+      }
+    });
   }
 
-  ngOnChanges() {
-    if (this.currentScreen.value === 'second') {
-      console.log('second');
-      // this.waitForanimateUserProfiles();
+  ngOnDestroy() {
+    this.stopAutoUpdate();
+  }
+
+  stopAutoUpdate() {
+    if (this.updateInterval) {
+      clearInterval(this.updateInterval);
+      this.updateInterval = null;
     }
   }
 
-  ngAfterViewInit() {
-    this.total = this.userList.length;
-    // this.waitForanimateUserProfiles();
+  startAutoUpdate() {
+    if (this.updateInterval) return;
+    this.updateInterval = setInterval(() => {
+      this.getParticipants();
+    }, 3000);
   }
 
-  constructor(private cdr: ChangeDetectorRef, private _router: Router) {}
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private _router: Router,
+    private _gameService: GameService,
+    private _storageService: StorageService
+  ) {}
 
-  onUserJoin() {
-    if (this.userList.length < this.usernames.length) {
-      const username = this.usernames[this.userList.length];
-      this.userList.push(username);
-      this.profileStack.push(username);
+  getParticipants() {
+    if (!this.episodeId) return;
+    this._gameService.getParticipants(this.episodeId).subscribe({
+      next: (response) => {
+        console.log(response);
+        if (
+          this.currentScreen.value !== 'third' &&
+          this.currentScreen.value !== 'last'
+        ) {
+          this.currentScreen.next('second');
+        }
+        if (response.totalParticipantsInEpisode !== this.total) {
+          this.animateTotalCount(response.totalParticipantsInEpisode);
+          this.total = response.totalParticipantsInEpisode;
+        }
 
-      this.total = this.userList.length;
-      this.userJoined = true;
+        if (
+          response.mostRecentlyAddedParticipantId !== this.recentlyJoinedPlayer
+        ) {
+          this.recentlyJoinedPlayer = response.mostRecentlyAddedParticipantId;
+          this.animateUserName();
+          this.waitForanimateUserProfiles();
+        }
 
-      // this.animateUserProfiles();
-      this.animateTotalCount();
-    }
+        this.selectedPlayer = response.selectedParticipantId;
+      },
+      error: (err: Error) => {
+        console.error(err);
+      },
+    });
+  }
+
+  animateUserName() {
+    if (!this.profilename?.nativeElement || !this.recentlyJoinedPlayer) return;
+
+    this.profilename.nativeElement.innerHTML = `@${this.recentlyJoinedPlayer} just joined`;
+
+    animate(
+      this.profilename.nativeElement,
+      {
+        opacity: [0, 1],
+        y: ['20%', '0%'],
+      },
+      { duration: 0.8 }
+    );
   }
 
   waitForanimateUserProfiles(retries = 10) {
@@ -136,26 +191,30 @@ export class UserSelectComponent implements AfterViewInit {
     }, 4000);
   }
 
-  animateTotalCount() {
-    if (this.totalCount) {
-      const currentCount = parseInt(
-        this.totalCount.nativeElement.innerText,
-        10
-      );
-      const targetCount = this.total;
+  animateTotalCount(value: number) {
+    if (!this.totalCount?.nativeElement) return;
+
+    requestAnimationFrame(() => {
+      this.totalCount.nativeElement.textContent = value.toString();
 
       animate(
         this.totalCount.nativeElement,
         {
-          innerText: [currentCount, targetCount],
+          transform: ['translateY(-100%)', 'translateY(0)'],
+          opacity: [0, 1],
         },
-        { duration: 0.5, ease: 'easeOut' }
+        {
+          duration: 0.5,
+          ease: 'easeInOut',
+        }
       );
-    }
+    });
   }
 
   spinWheel() {
+    this.stopAutoUpdate();
     this.currentScreen.next('third');
+    // this.getParticipants();
     this.waitForSpinnerAndAnimate();
   }
 
@@ -179,21 +238,26 @@ export class UserSelectComponent implements AfterViewInit {
       return;
     }
 
-    animate(
+    // Store animation instance
+    const animation = animate(
       this.spinnerselect.nativeElement,
-      {
-        rotate: [0, 360],
-      },
-      {
-        duration: 0.5,
-        repeat: 6,
-        ease: 'linear',
-        onComplete: () => {
-          this.currentScreen.next('last');
-          this.launchConfetti();
-        },
-      }
+      { rotate: [0, 360] },
+      { duration: 0.5, repeat: Infinity, ease: 'linear' } 
     );
+
+    // Stop animation when getParticipants is successful
+    this._gameService.getParticipants(this.episodeId!).subscribe({
+      next: (response) => {
+        console.log(response);
+        this.selectedPlayer = response.selectedParticipantId;
+        animation.stop(); 
+        this.currentScreen.next('last'); 
+        this.launchConfetti();
+      },
+      error: (err: Error) => {
+        console.error(err);
+      },
+    });
   }
 
   launchConfetti(): void {
@@ -220,5 +284,6 @@ export class UserSelectComponent implements AfterViewInit {
 
   startGame() {
     this._router.navigate(['/host/game-rules']);
+    this._storageService.storeParticipantId(this.selectedPlayer);
   }
 }

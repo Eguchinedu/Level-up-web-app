@@ -1,5 +1,14 @@
 <app-wrapper>
   <div
+    *ngIf="isLoading"
+    class="w-full h-full flex flex-col justify-center mb-20 items-center gap-6"
+  >
+    <app-box-loader></app-box-loader>
+    <p class="text-2xl jungle-font mt-5 animate-pulse">Getting Prizes...</p>
+  </div>
+
+  <div
+   *ngIf="!isLoading && prizeBoxes && prizeBoxes.length > 0"
     class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
   >
     <div>
@@ -8,15 +17,16 @@
       </h1>
     </div>
     <div class="flex justify-between w-full max-w-[80%] text-sm text-gray-500">
-      <p>&#64;username</p>
-      <p>4 selections left</p>
+      <p>{{participantId}}</p>
+      <p>{{selectionLeft}}selections left</p>
     </div>
     <ul
       class="grid grid-cols-5 place-items-center   xl:grid-cols-10 w-full max-w-[90%] xl:max-w-[70%] gap-6 overflow-scroll scrollbar-hidden p-1 xl:p-4"
     >
       <li
-        *ngFor="let box of boxes; let i = index"
-        class="p-2 rounded-lg text-white text-outline font-bold bg-buttonGd001 h-10 w-10 border-[#114848] flex items-center justify-center cursor-pointer relative"
+        *ngFor="let box of prizeBoxes; let i = index"
+        class="p-2 rounded-lg text-white text-outline font-bold  h-10 w-10 border-[#114848] flex items-center justify-center cursor-pointer relative disabled:border-[#454848] disabled:cursor-not-allowed "
+        [class]="getClass(box)"
         (click)="openBox(box)"
         #prizebox
       >
@@ -30,14 +40,23 @@
           alt=""
           class="absolute w-[4px] h-[2px] top-1 right-3 rotate-12"
         />
-        {{ box }}
+        {{ box?.prizeNumber }}
       </li>
     </ul>
+  </div>
+
+  <div
+    *ngIf="!isLoading && (!prizeBoxes || prizeBoxes?.length === 0)"
+    class="w-full flex flex-col justify-center items-center gap-6"
+  >
+    <p class="jungle-font text-3xl">{{ errorMsg }}</p>
   </div>
 </app-wrapper>
 
 <app-prize-modal
   [showModal]="showPrizeModal"
-  [boxNumber]="currentBox"
+  [box]="currentBox"
+  [quizId]="quizId"
+  [participantId]="participantId"
   (close)="closePrizeModal()"
 ></app-prize-modal>
