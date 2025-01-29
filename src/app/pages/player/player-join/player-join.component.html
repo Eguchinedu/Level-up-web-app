@@ -47,18 +47,22 @@
             type="text"
             name="handle"
             id="handle"
-            formControlName="handle"
+            formControlName="participantId"
             placeholder="@username"
             class="border-[#C8F0FD] border-[1px] bg-[#7ec4f7] p-2 rounded-lg placeholder:text-black placeholder:text-[10px]"
           />
         </div>
-
+        <div class="flex items-center justify-center text-sm jungle-font mt-2">
+          <p>{{ errorMsg }}</p>
+        </div>
         <div class="mt-10 max-w-[100px] flex items-center justify-center">
           <app-button
-            label="Submit"
+            [label]="isLoading ? 'please wait' : 'Submit'"
             type="submit"
             variant="primary"
             className="animate-bounce"
+            [isDisabled]="isLoading"
+
           >
           </app-button>
         </div>

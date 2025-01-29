@@ -8,7 +8,7 @@ const routes: Routes = [
     path: '',
     component: PlayerComponent,
     children: [
-      { path: 'join-quiz', component: PlayerJoinComponent },
+      { path: 'join-quiz/:episodeId', component: PlayerJoinComponent },
      
       { path: '', redirectTo: 'join-quiz', pathMatch: 'full' },
     ],

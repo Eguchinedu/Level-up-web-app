@@ -37,15 +37,37 @@ export class StorageService {
     localStorage.removeItem('accessToken');
   }
 
-  storeEpisodeId(value: string): void {
-    localStorage.setItem('episodeId', value);
+  setPlayerRole(value: 'host' | 'player'): void {
+    localStorage.setItem('role', value);
   }
-  removeEpisodeId() {
-    localStorage.removeItem('episodeId');
+  removePlayerRole() {
+    localStorage.removeItem('role');
   }
 
-  getEpisodeId(): string | null {
-    return localStorage.getItem('episodeId');
+  getPlayerRole(): 'host' | 'player' | null {
+    const role = localStorage.getItem('role');
+    return role === 'host' || role === 'player' ? role : null;
+  }
+
+  storeHostEpisodeId(value: string): void {
+    localStorage.setItem('hostEpisodeId', value);
+  }
+  removeHostEpisodeId() {
+    localStorage.removeItem('hostEpisodeId');
+  }
+
+  getHostEpisodeId(): string | null {
+    return localStorage.getItem('hostEpisodeId');
+  }
+  storePlayerEpisodeId(value: string): void {
+    localStorage.setItem('playerEpisodeId', value);
+  }
+  removePlayerEpisodeId() {
+    localStorage.removeItem('playerEpisodeId');
+  }
+
+  getPlayerEpisodeId(): string | null {
+    return localStorage.getItem('playerEpisodeId');
   }
 
   storeParticipantId(value: string): void {
@@ -57,5 +79,14 @@ export class StorageService {
 
   getParticipantId(): string | null {
     return localStorage.getItem('participantId');
+  }
+
+  isLoggedIn() {
+    const token = this.getTokenLocal();
+    return token ? true : false;
+  }
+
+  clearStorage() {
+    localStorage.clear();
   }
 }

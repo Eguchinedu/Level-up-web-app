@@ -8,6 +8,7 @@ import { WrapperComponent } from './reuseable-components/wrapper/wrapper.compone
 import { CorrectModalComponent } from './reuseable-components/modals/correct-modal/correct-modal.component';
 import { FailModalComponent } from './reuseable-components/modals/fail-modal/fail-modal.component';
 import { PrizeModalComponent } from './reuseable-components/modals/prize-modal/prize-modal.component';
+import { BoxLoaderComponent } from './reuseable-components/loaders/box-loader/box-loader.component';
 
 
 
@@ -19,6 +20,7 @@ import { PrizeModalComponent } from './reuseable-components/modals/prize-modal/p
     CorrectModalComponent,
     FailModalComponent,
     PrizeModalComponent,
+    BoxLoaderComponent,
   ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule],
   exports: [
@@ -32,6 +34,7 @@ import { PrizeModalComponent } from './reuseable-components/modals/prize-modal/p
     CorrectModalComponent,
     FailModalComponent,
     PrizeModalComponent,
+    BoxLoaderComponent,
   ],
 })
 export class SharedModule {}
