@@ -1,0 +1,32 @@
+<app-wrapper>
+  <div
+    class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-3"
+  >
+    <div class="w-[250px] h-fit relative" #notfound>
+      <img
+        src="../../../../assets/images/404_level-up.png"
+        class="w-full object-cover"
+      />
+    </div>
+    <div
+      class="jungle-font flex items-center justify-center flex-col gap-3 text-center"
+    >
+      <!-- <p class="text-secondary004 text-5xl uppercase">404</p> -->
+      <p class="text-black text-base uppercase">
+        Oops! something went wrong
+      </p>
+      <p class="text-black text-sm uppercase">
+       {{errorMessage}}
+      </p>
+    </div>
+    <div>
+      <app-button
+        variant="primary"
+        label="Back to quiz"
+        className=" hover:scale-110 transition duration-700 ease-in-out "
+        (onClick)="backToQuiz()"
+      >
+      </app-button>
+    </div>
+  </div>
+</app-wrapper>
