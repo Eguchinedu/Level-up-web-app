@@ -10,11 +10,11 @@ export const playerGuard: CanActivateFn = (route, state) => {
   const role = storageService.getPlayerRole();
   const isLoggedIn = storageService.isLoggedIn();
 
-  if (role === 'player') {
-    return true;
+  if (role === 'host') {
+    router.navigate(['/host/welcome']);
+    
+    return false;
   }
 
-
-
-  return false;
+  return true;
 };

@@ -238,26 +238,27 @@ export class UserSelectComponent {
       return;
     }
 
-    // Store animation instance
     const animation = animate(
       this.spinnerselect.nativeElement,
       { rotate: [0, 360] },
-      { duration: 0.5, repeat: Infinity, ease: 'linear' } 
+      { duration: .3, repeat: Infinity, ease: 'linear' }
     );
 
-    // Stop animation when getParticipants is successful
-    this._gameService.getParticipants(this.episodeId!).subscribe({
-      next: (response) => {
-        console.log(response);
-        this.selectedPlayer = response.selectedParticipantId;
-        animation.stop(); 
-        this.currentScreen.next('last'); 
-        this.launchConfetti();
-      },
-      error: (err: Error) => {
-        console.error(err);
-      },
-    });
+    setTimeout(() => {
+      this._gameService.getParticipants(this.episodeId!).subscribe({
+        next: (response) => {
+          console.log(response);
+          this.selectedPlayer = response.selectedParticipantId;
+          animation.stop();
+          this.currentScreen.next('last');
+          this.launchConfetti();
+        },
+        error: (err: Error) => {
+          console.error(err);
+        },
+      });
+    }, 10000);
+  
   }
 
   launchConfetti(): void {
