@@ -23,14 +23,16 @@ export class AuthService {
     if (error.error instanceof ErrorEvent) {
       errorMessage = error.error.message;
     } else if (error.status === 0) {
-      errorMessage = 'Network error. Please check your internet connection.';
+      errorMessage =
+        'No response from the server. Please check your connection or try again later.';
+      localStorage.setItem('lastUrl', this.router.url);
+
+      this.router.navigate(['/error'], {
+        queryParams: { message: errorMessage },
+      });
     } else {
       errorMessage = `Error ${error.status}: ${error.message}`;
     }
-
-    this.router.navigate(['/error'], {
-      queryParams: { message: errorMessage },
-    });
 
     return throwError(() => new Error(errorMessage));
   }
