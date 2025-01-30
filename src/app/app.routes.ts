@@ -22,7 +22,7 @@ export const routes: Routes = [
     path: 'player',
     loadChildren: () =>
       import('../app/pages/player/player.module').then((m) => m.PlayerModule),
-    // canActivate: [playerGuard],
+    canActivate: [playerGuard],
   },
   { path: '', redirectTo: 'auth', pathMatch: 'full' },
   { path: 'error', component: ErrorComponent },
