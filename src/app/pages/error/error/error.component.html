@@ -4,7 +4,7 @@
   >
     <div class="w-[250px] h-fit relative" #notfound>
       <img
-        src="../../../../assets/images/404_level-up.png"
+        src="../../../../assets/images/error.png"
         class="w-full object-cover"
       />
     </div>
@@ -22,9 +22,9 @@
     <div>
       <app-button
         variant="primary"
-        label="Back to quiz"
+        label="Try Again"
         className=" hover:scale-110 transition duration-700 ease-in-out "
-        (onClick)="backToQuiz()"
+        (onClick)="tryAgain()"
       >
       </app-button>
     </div>

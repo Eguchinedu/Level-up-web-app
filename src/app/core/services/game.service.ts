@@ -27,21 +27,21 @@ export class GameService {
   constructor(private http: HttpClient, private _router: Router) {}
 
   private handleError(error: HttpErrorResponse): Observable<never> {
-
     let errorMessage = 'Something went wrong. Please try again later.';
 
     if (error.error instanceof ErrorEvent) {
-    
       errorMessage = error.error.message;
     } else if (error.status === 0) {
-      errorMessage = 'Network error. Please check your internet connection.';
+       errorMessage =
+         'No response from the server. Please check your connection or try again later.';
+      localStorage.setItem('lastUrl', this._router.url);
+
+      this._router.navigate(['/error'], {
+        queryParams: { message: errorMessage },
+      });
     } else {
       errorMessage = `Error ${error.status}: ${error.message}`;
     }
-
-    this._router.navigate(['/error'], {
-      queryParams: { message: errorMessage },
-    });
 
     return throwError(() => new Error(errorMessage));
   }

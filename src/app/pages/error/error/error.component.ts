@@ -15,6 +15,7 @@ export class ErrorComponent {
   role!: string | null;
   playerEpisodeId!: string | null;
   errorMessage: string = 'An unexpected error occurred.';
+  lastUrl: string | null = null;
   constructor(
     private route: ActivatedRoute,
     private _router: Router,
@@ -25,6 +26,7 @@ export class ErrorComponent {
         this.errorMessage = params['message'];
       }
     });
+    this.lastUrl = localStorage.getItem('lastUrl');
   }
   @ViewChild('notfound', { static: false }) notfound!: ElementRef;
 
@@ -48,12 +50,21 @@ export class ErrorComponent {
 
   backToQuiz() {
     if (!this.role) return;
-    console.log(this.role);
+
     if (this.role === 'host') {
       this._router.navigate(['/host/welcome']);
     }
     if (this.role === 'player') {
       this._router.navigate(['/player/join-quiz/', this.playerEpisodeId]);
+    }
+  }
+
+  tryAgain() {
+    if (this.lastUrl) {
+      localStorage.removeItem('lastUrl'); // Clear stored URL
+      this._router.navigateByUrl(this.lastUrl);
+    } else {
+      this.backToQuiz();
     }
   }
 
