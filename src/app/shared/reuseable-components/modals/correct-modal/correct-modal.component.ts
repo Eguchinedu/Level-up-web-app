@@ -23,12 +23,13 @@ export class CorrectModalComponent {
     this.close.emit();
   }
 
+ 
   @ViewChild('card', { static: false }) card!: ElementRef;
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['showModal'] && changes['showModal'].currentValue) {
       this.launchConfetti();
-      this.animateCard()
+      this.animateCard();
     }
   }
 
@@ -39,7 +40,7 @@ export class CorrectModalComponent {
         opacity: [0, 1],
         y: ['20%', '0%'],
       },
-      { duration: .3 }
+      { duration: 0.3 }
     );
   }
 

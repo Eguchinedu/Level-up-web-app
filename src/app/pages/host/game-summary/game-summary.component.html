@@ -1,5 +1,5 @@
 <app-wrapper>
-   <div
+  <div
     *ngIf="isLoading"
     class="w-full h-full flex flex-col justify-center mb-20 items-center gap-6"
   >
@@ -8,24 +8,26 @@
   </div>
   <div
     *ngIf="!isLoading && gameSummary"
-
     class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
   >
     <canvas
-    id="confettiCanvas"
-    class="absolute top-0 left-0 w-full h-full"
-  ></canvas>
+      id="confettiCanvas"
+      class="absolute top-0 left-0 w-full h-full"
+    ></canvas>
     <div>
-      <h1 class="jungle-font text-secondary004 text-4xl uppercase">Congratulations</h1>
+      <h1 class="jungle-font text-secondary004 text-4xl uppercase">
+        Congratulations
+      </h1>
     </div>
 
-    <div class="border-[5px] rounded-xl border-slate-100 text-primary001 bg-primaryGd002
-     w-full max-w-[250px] py-4 font-semibold text-center">
-        <p> {{ participantId || "username not found" }}</p>
-      </div>
+    <div
+      class="border-[5px] rounded-xl border-slate-100 text-primary001 bg-primaryGd002 w-full max-w-[250px] py-4 font-semibold text-center"
+    >
+      <p>{{ participantId || "username not found" }}</p>
+    </div>
 
-         <div
-      class=" flex flex-col justify-center items-center mt-20 relative"
+    <div
+      class="flex flex-col justify-center items-center mt-20 relative"
       #content_one
     >
       <div class="flex relative items-center justify-center">
@@ -49,9 +51,11 @@
         />
       </div>
 
-      <p class="text-4xl absolute text-white mt-2 font-bold top-1/2 shadow"> {{ gameSummary.totalPrizeAmount | formatCurrency }}</p>
+      <p class="text-4xl absolute text-white mt-2 font-bold top-1/2 shadow">
+        {{ gameSummary.totalPrizeAmount | formatCurrency }}
+      </p>
     </div>
-   
+
     <div class="flex items-center justify-center mt-2">
       <app-button
         variant="primary"
@@ -60,9 +64,12 @@
         (onClick)="endGame()"
       ></app-button>
     </div>
+    <div class="flex items-center justify-center text-sm jungle-font mt-2">
+      <p>Click on continue to select another participant</p>
+    </div>
   </div>
 
-    <div
+  <div
     *ngIf="!isLoading && !gameSummary"
     class="w-full flex flex-col justify-center items-center gap-6"
   >

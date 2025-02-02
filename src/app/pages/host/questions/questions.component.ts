@@ -27,7 +27,10 @@ export class QuestionsComponent {
   currentIndex: number = 0;
   revealAnswer: boolean = false;
   showSuccessModal: boolean = false;
+  showSuccessModalTwo: boolean = false;
+  showSuccessModalThree: boolean = false;
   showFailModal: boolean = false;
+  showFailModalTwo: boolean = false;
   isDisabled: boolean = true;
   isLoading: boolean = false;
   errorMsg!: string;
@@ -201,22 +204,41 @@ export class QuestionsComponent {
     );
   }
   correctAnswer() {
+    this.showSuccessModal = false;
+    this.showSuccessModalTwo = false;
+    this.showSuccessModalThree = false;
+
     const currentQuestion = this.questionList[this.currentIndex];
     // currentQuestion.responseStatus = 2;
 
     this.updateAnswer(currentQuestion.quizId, 2);
+    const randomModal = Math.floor(Math.random() * 3);
 
-    this.showSuccessModal = true;
+   if (randomModal === 0) {
+     this.showFailModal = true;
+   } else {
+     this.showFailModalTwo = true;
+   }
     // this.saveState();
   }
 
   wrongAnswer() {
+    this.showFailModal = false;
+    this.showFailModalTwo = false;
     const currentQuestion = this.questionList[this.currentIndex];
     // currentQuestion.responseStatus = 3;
 
     this.updateAnswer(currentQuestion.quizId, 3);
 
-    this.showFailModal = true;
+    const randomModal = Math.floor(Math.random() * 2);
+
+    if (randomModal === 0) {
+      this.showFailModal = true;
+    } else if (randomModal === 1) {
+      this.showFailModalTwo = true;
+    } else {
+      this.showFailModal = true;
+    }
     // this.saveState();
   }
 
@@ -246,8 +268,11 @@ export class QuestionsComponent {
 
   closeSuccessModal() {
     this.showSuccessModal = false;
+    this.showSuccessModalTwo = false;
+    this.showSuccessModalThree = false;
   }
   closeFailModal() {
     this.showFailModal = false;
+    this.showFailModalTwo = false;
   }
 }

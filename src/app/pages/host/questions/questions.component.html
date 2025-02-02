@@ -134,11 +134,28 @@
   </div>
 </app-wrapper>
 
+
+<!-- success modals -->
 <app-correct-modal
   [showModal]="showSuccessModal"
   (close)="closeSuccessModal()"
 ></app-correct-modal>
+<app-correct-modal-two
+  [showModal]="showSuccessModalTwo"
+  (close)="closeSuccessModal()"
+></app-correct-modal-two>
+<app-correct-modal-three
+  [showModal]="showSuccessModalThree"
+  (close)="closeSuccessModal()"
+></app-correct-modal-three>
+
+
+<!-- fail modals -->
 <app-fail-modal
   [showModal]="showFailModal"
   (close)="closeFailModal()"
 ></app-fail-modal>
+<app-fail-modal-two
+  [showModal]="showFailModalTwo"
+  (close)="closeFailModal()"
+></app-fail-modal-two>

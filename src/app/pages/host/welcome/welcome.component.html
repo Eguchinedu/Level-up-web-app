@@ -51,7 +51,7 @@
     </div>
     <!-- second animation to fade in  -->
     <div
-      class="absolute inset-0 flex flex-col items-center justify-center gap-5 px-2 mt-20 "
+      class="absolute inset-0 flex flex-col items-center justify-center gap-5 px-2 mt-20"
       #content_two
     >
       <p class="text-white text-sm text-outline mt-3 font-semibold">
@@ -84,13 +84,12 @@
           ></span>
         </p>
         <div
-          
-          class="flex items-center justify-center text-sm jungle-font mt-2  transition duration-300 ease-in-out"
+          class="flex items-center justify-center text-sm jungle-font mt-2 transition duration-300 ease-in-out"
           [ngClass]="
-          copySuccess
-            ? 'opacity-100 translate-y-0'
-            : ' opacity-0 translate-y-30 pointer-events-none'
-        "
+            copySuccess
+              ? 'opacity-100 translate-y-0'
+              : ' opacity-0 translate-y-30 pointer-events-none'
+          "
         >
           <p>Copied to clipboard!</p>
         </div>
@@ -104,6 +103,7 @@
           label="Start"
           variant="primary"
           (onClick)="nextPage()"
+          [isDisabled]="isDisabled"
           className="animate-bounce"
         >
         </app-button>
