@@ -10,6 +10,9 @@ import { FailModalComponent } from './reuseable-components/modals/fail-modal/fai
 import { PrizeModalComponent } from './reuseable-components/modals/prize-modal/prize-modal.component';
 import { BoxLoaderComponent } from './reuseable-components/loaders/box-loader/box-loader.component';
 import { FormatCurrencyPipe } from './pipes/format-currency.pipe';
+import { CorrectModalTwoComponent } from './reuseable-components/modals/correct-modal-two/correct-modal-two.component';
+import { CorrectModalThreeComponent } from './reuseable-components/modals/correct-modal-three/correct-modal-three.component';
+import { FailModalTwoComponent } from './reuseable-components/modals/fail-modal-two/fail-modal-two.component';
 
 
 
@@ -23,6 +26,9 @@ import { FormatCurrencyPipe } from './pipes/format-currency.pipe';
     PrizeModalComponent,
     BoxLoaderComponent,
     FormatCurrencyPipe,
+    CorrectModalTwoComponent,
+    CorrectModalThreeComponent,
+    FailModalTwoComponent,
   ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule],
   exports: [
@@ -38,6 +44,9 @@ import { FormatCurrencyPipe } from './pipes/format-currency.pipe';
     PrizeModalComponent,
     BoxLoaderComponent,
     FormatCurrencyPipe,
+    CorrectModalTwoComponent,
+    CorrectModalThreeComponent,
+    FailModalTwoComponent,
   ],
 })
 export class SharedModule {}

@@ -17,7 +17,7 @@ import { StorageService } from '../../../core/services/storage.service';
 @Component({
   selector: 'app-user-select',
   templateUrl: './user-select.component.html',
-  styleUrls: ['./user-select.component.css'], // Note the correct property name: `styleUrls`
+  styleUrls: ['./user-select.component.css'],
 })
 export class UserSelectComponent {
   isDisabled: boolean = true;
@@ -49,7 +49,7 @@ export class UserSelectComponent {
     this.getParticipants();
 
     this.currentScreen.subscribe((screen) => {
-      if (screen === 'second') {
+      if (screen === 'second' || screen === 'first') {
         this.startAutoUpdate();
       } else {
         this.stopAutoUpdate();
@@ -88,6 +88,7 @@ export class UserSelectComponent {
       next: (response) => {
         console.log(response);
         if (
+          response.totalParticipantsInEpisode > 0 &&
           this.currentScreen.value !== 'third' &&
           this.currentScreen.value !== 'last'
         ) {
@@ -99,10 +100,12 @@ export class UserSelectComponent {
         }
 
         if (
+          response.mostRecentlyAddedParticipantId &&
           response.mostRecentlyAddedParticipantId !== this.recentlyJoinedPlayer
         ) {
           this.recentlyJoinedPlayer = response.mostRecentlyAddedParticipantId;
-          this.animateUserName();
+          setTimeout(() => this.animateUserName(), 0);
+
           this.waitForanimateUserProfiles();
         }
 
@@ -241,7 +244,7 @@ export class UserSelectComponent {
     const animation = animate(
       this.spinnerselect.nativeElement,
       { rotate: [0, 360] },
-      { duration: .3, repeat: Infinity, ease: 'linear' }
+      { duration: 0.3, repeat: Infinity, ease: 'linear' }
     );
 
     setTimeout(() => {
@@ -258,7 +261,6 @@ export class UserSelectComponent {
         },
       });
     }, 10000);
-  
   }
 
   launchConfetti(): void {

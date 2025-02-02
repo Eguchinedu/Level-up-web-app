@@ -34,7 +34,7 @@ module.exports = {
         secondaryGd:
           "linear-gradient(357.04deg, #ED3BA4 -54.79%, #EE6F60 -50.68%, #6E55BE 26.61%, #4B34A6 66.91%, #E46B44 98.83%)",
         lightburst:
-          "radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(0,0,0,0) 70%), repeating-conic-gradient(from 0deg at center, rgba(255,255,255,0.1) 0deg, rgba(255,255,255,0.1) 10deg, rgba(0,0,0,0) 10deg, rgba(0,0,0,0) 20deg)",
+          "radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0) 70%), repeating-conic-gradient(from 0deg at center, rgba(255,255,255,0.1) 0deg, rgba(255,255,255,0.1) 10deg, rgba(0,0,0,0) 10deg, rgba(0,0,0,0) 20deg)",
         buttonGd001:
           "linear-gradient(180deg, #4FB7D4 0%, #308F8F 20.83%, #145959 94.27%)",
         buttonGd002: "linear-gradient(180deg, #3DCACA 0%, #268585 100%)",
@@ -47,7 +47,7 @@ module.exports = {
         buttonGd006: " linear-gradient(180deg, #712D2D 0%, #562323 100%)",
 
         purpleGd:
-          "linear-gradient(355.59deg, rgba(122, 135, 240, 0.51) 49.25%, rgba(255, 255, 255, 0.1173) 165.78%),linear-gradient(180deg, #F0FBFB 0%, #C1F0F0 100%)",
+          " linear-gradient(355.02deg, #9CA5F4 49.16%, #C8CEF9 112.72%)",
         timerGd: "linear-gradient(180deg, #B7B7B7 0%, #141414 100%)",
       },
       animation: {

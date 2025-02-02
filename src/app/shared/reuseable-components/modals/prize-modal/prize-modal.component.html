@@ -28,22 +28,22 @@
           alt=""
           class="absolute w-[7px] h-[4px] top-1 right-5 rotate-12"
         />
-        <p class="text-4xl">{{ box?.prizeNumber }}</p>
+        <p class="text-4xl">{{ box ? box.prizeNumber  : '0' }}</p>
       </div>
       <div>
-        <p class="text-white text-sm mt-4">
+        <p class="text-white  text-sm mt-4">
           Are you sure you want to select this box?
         </p>
       </div>
-      <div *ngIf="!isLoading" class="text-white grid grid-cols-2 w-full mt-5">
+      <div *ngIf="!isLoading" class="text-white grid grid-cols-2 w-full mt-5 gap-3 px-5">
         <button
-          class="w-full col-span-1 hover:text-button001"
+          class="w-full col-span-1 py-3  hover:text-button001"
           (click)="handleNoClick()"
         >
           No
         </button>
         <button
-          class="w-full col-span-1 hover:text-button001"
+          class="w-full bg-[#FFFFFF1F] py-3 col-span-1 hover:text-button001 rounded-[4px]"
           (click)="handleYesClick()"
         >
           Yes
@@ -78,7 +78,7 @@
       </div>
       <div>
         <p class="text-white text-xl mt-1">
-         {{ box?.prizeAmount ? (box.prizeAmount | formatCurrency) : '₦0' }}
+         {{ box ? (box.prizeAmount | formatCurrency) : '₦0' }}
         </p>
         <p class="text-button001 text-sm mt-1">won</p>
       </div>

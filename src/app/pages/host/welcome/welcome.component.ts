@@ -4,6 +4,7 @@ import { animate } from 'motion';
 import { GameService } from '../../../core/services/game.service';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { StorageService } from '../../../core/services/storage.service';
+import { IGetPrize } from '../../../core/interfaces/game';
 
 @Component({
   selector: 'app-welcome',
@@ -14,6 +15,7 @@ export class WelcomeComponent {
   todayDate: Date = new Date();
   episodeId!: string;
   isLoading: boolean = false;
+  isDisabled: boolean = false;
   errorMsg!: string;
   copySuccess = false;
   logo = viewChild.required<ElementRef>('logo');
@@ -24,6 +26,7 @@ export class WelcomeComponent {
   content_two = viewChild.required<ElementRef>('content_two');
   background = viewChild.required<ElementRef>('background');
 
+ 
   constructor(
     private _router: Router,
     private _gameService: GameService,
@@ -71,10 +74,12 @@ export class WelcomeComponent {
 
   getEpisodeId() {
     this.isLoading = true;
+    this.isDisabled = true;
     this._gameService.generateUrl().subscribe({
       next: (response) => {
         if (response.success === true) {
           this.episodeId = response.data;
+          this.isDisabled = false;
           this.isLoading = false;
         } else {
           this.errorMsg = response.errorReason;
