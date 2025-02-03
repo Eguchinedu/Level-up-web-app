@@ -214,11 +214,13 @@ export class QuestionsComponent {
     this.updateAnswer(currentQuestion.quizId, 2);
     const randomModal = Math.floor(Math.random() * 3);
 
-   if (randomModal === 0) {
-     this.showFailModal = true;
-   } else {
-     this.showFailModalTwo = true;
-   }
+    if (randomModal === 0) {
+      this.showSuccessModal = true;
+    } else if (randomModal === 1) {
+      this.showSuccessModalTwo = true;
+    } else {
+      this.showSuccessModalThree = true;
+    }
     // this.saveState();
   }
 
@@ -234,10 +236,8 @@ export class QuestionsComponent {
 
     if (randomModal === 0) {
       this.showFailModal = true;
-    } else if (randomModal === 1) {
-      this.showFailModalTwo = true;
     } else {
-      this.showFailModal = true;
+       this.showFailModalTwo = true;
     }
     // this.saveState();
   }
