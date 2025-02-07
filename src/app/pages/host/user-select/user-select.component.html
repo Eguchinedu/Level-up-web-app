@@ -3,7 +3,7 @@
     <div
       class="border-[2px] border-transparent rounded-lg px-5 py-1 shadow-inner shadow-gray-400 relative overflow-hidden"
     >
-      <p class="flex flex-col items-center justify-center gap-3 relative">
+      <p class="flex flex-col items-center justify-center gap-2 relative">
         <span class="text-5xl font-bold transform translate-y-0 transition-transform duration-300" #totalCount>{{ total }}</span>
         <span class="font-medium">Entries</span>
       </p>
@@ -12,10 +12,10 @@
     <!-- first screen -->
     <div
       *ngIf="(currentScreen | async) === 'first'"
-      class="text-center flex-col gap-4"
+      class="flex-col items-center justify-center gap-4 "
     >
-      <div class="w-[250px] h-fit relative">
-        <img src="../../../../assets/images/user-enter.png" class="w-full" />
+      <div class="w-[220px] h-fit relative flex items-center justify-center">
+        <img src="../../../../assets/images/user-enter.png" class="w-full object-cover" />
         <img
           src="../../../../assets/images/user-profile.png"
           class="absolute top-[25%] left-[2%] -rotate-45"
@@ -93,7 +93,7 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-center mt-4">
+    <div class="flex items-center justify-center mt-2">
       <app-button
         *ngIf="
           (currentScreen | async) === 'first' ||

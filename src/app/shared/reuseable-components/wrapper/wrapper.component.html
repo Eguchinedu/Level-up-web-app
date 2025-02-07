@@ -7,9 +7,9 @@
   ></div>
 
   <div
-    class="flex  relative justify-center z-10 bg-white rounded-lg"
+    class="flex  relative justify-center z-10 bg-white rounded-lg "
   >
-    <div class="h-[150px] w-[250px]   -top-12  absolute">
+    <div class="h-[150px] w-[250px] z-20  -top-12  absolute">
       <img
         src="../../../../assets/images/Logo.png"
         alt="logo"
@@ -17,6 +17,9 @@
         #logo
       />
     </div>
-    <ng-content> </ng-content>
+    <div class="overflow-y-scroll w-full">
+
+      <ng-content> </ng-content>
+    </div>
   </div>
 </div>
