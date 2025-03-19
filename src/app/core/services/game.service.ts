@@ -64,7 +64,7 @@ export class GameService {
   getParticipants(episodeId: string): Observable<IGetParticipantsRes> {
     return this.http
       .get<IGetParticipantsRes>(
-        environment.baseUrl + `${APIConstant.PARTICIPANT.PICK}${episodeId}`
+        environment.baseUrl + `${APIConstant.PARTICIPANT.PICK}?episodeId=${episodeId}`
       )
       .pipe(catchError((error) => this.handleError(error)));
   }
