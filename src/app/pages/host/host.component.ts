@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { StorageService } from '../../core/services/storage.service';
 import { AuthService } from '../../core/services/auth.service';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Component({
   selector: 'app-host',
@@ -9,10 +10,16 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class HostComponent {
   showLogout: boolean = false;
+  participantId!: string | null;
+  hideButtons: boolean = false;
+  private hiddenRoutes: string[] = [ '/host/welcome', '/host/pick-player'];
   constructor(
     private _storageService: StorageService,
-    private _authService: AuthService
-  ) {}
+    private _authService: AuthService,
+    private _router: Router
+  ) {
+    this.participantId = this._storageService.getParticipantId();
+  }
 
   ngOnInit(): void {
     this._storageService.setPlayerRole('host');
@@ -21,6 +28,17 @@ export class HostComponent {
     if (isLoggedIn) {
       this.showLogout = true;
     }
+
+     this._router.events.subscribe((event) => {
+       if (event instanceof NavigationEnd) {
+         this.hideButtons = this.hiddenRoutes.includes(event.url);
+       }
+     });
+  }
+
+  repickPlayer() {
+    this._storageService.removeParticipantId();
+    this._router.navigate(['/host/pick-player']);
   }
 
   logOut() {

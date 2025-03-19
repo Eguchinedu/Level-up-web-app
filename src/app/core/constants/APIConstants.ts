@@ -5,7 +5,7 @@ export const APIConstant = {
   GENERATE_URL: 'Home/generate-entry-url',
   PARTICIPANT: {
     ADD: 'Participant/add-participant',
-    PICK: 'Participant/select-participant/',
+    PICK: 'Participant/select-participant',
   },
   PRIZE: {
     GET_PRIZE: 'Prize/get-prizes/',
