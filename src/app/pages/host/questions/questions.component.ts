@@ -37,6 +37,7 @@ export class QuestionsComponent {
   episodeId!: string | null;
   participantId!: string | null;
   LoaderText!: string;
+  answerSelected: boolean = false;
 
   constructor(
     private _router: Router,
@@ -56,15 +57,6 @@ export class QuestionsComponent {
     } else {
       this._router.navigate(['/host/welcome']);
     }
-
-    // const savedData = localStorage.getItem('quizState');
-    // if (savedData) {
-    //   const { savedIndex, savedAnswers } = JSON.parse(savedData);
-    //   this.currentIndex = savedIndex || 0;
-    //   this.answers = [...(savedAnswers || [])];
-
-    //   this.cdr.detectChanges();
-    // }
   }
 
   getQuestions() {
@@ -116,7 +108,9 @@ export class QuestionsComponent {
   }
 
   nextQuestion() {
+    if (!this.answerSelected) return;
     this.revealAnswer = false;
+    this.answerSelected = false;
 
     setTimeout(() => {
       if (this.currentIndex !== this.questionList.length - 1) {
@@ -130,13 +124,6 @@ export class QuestionsComponent {
     }, 700);
   }
 
-  // saveState() {
-  //   const quizState = {
-  //     savedIndex: this.currentIndex,
-  //     savedAnswers: this.answers,
-  //   };
-  //   localStorage.setItem('quizState', JSON.stringify(quizState));
-  // }
 
   submitAnswers() {
     this.isLoading = true;
@@ -210,7 +197,7 @@ export class QuestionsComponent {
 
     const currentQuestion = this.questionList[this.currentIndex];
     // currentQuestion.responseStatus = 2;
-
+    this.answerSelected = true;
     this.updateAnswer(currentQuestion.quizId, 2);
     const randomModal = Math.floor(Math.random() * 3);
 
@@ -231,13 +218,13 @@ export class QuestionsComponent {
     // currentQuestion.responseStatus = 3;
 
     this.updateAnswer(currentQuestion.quizId, 3);
-
+    this.answerSelected = true;
     const randomModal = Math.floor(Math.random() * 2);
 
     if (randomModal === 0) {
       this.showFailModal = true;
     } else {
-       this.showFailModalTwo = true;
+      this.showFailModalTwo = true;
     }
     // this.saveState();
   }

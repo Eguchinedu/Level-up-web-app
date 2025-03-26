@@ -22,7 +22,6 @@ export class QuizSummaryComponent {
   errorMsg!: string;
   episodeId!: string | null;
   participantId!: string | null;
-  
 
   constructor(
     private _router: Router,
@@ -68,7 +67,7 @@ export class QuizSummaryComponent {
           console.log(response);
           if (response.success === true) {
             this.quizSummary = response.data || [];
-          
+
             setTimeout(() => this.animateSummaryCards(), 0);
 
             this.isLoading = false;
@@ -108,9 +107,15 @@ export class QuizSummaryComponent {
   }
 
   get canContinue(): boolean {
-    return this.quizSummary
-      .filter((quiz) => quiz.responseStatus === 2) 
-      .every((quiz) => quiz.prizeAmount > 0); 
+    const filteredQuizzes = this.quizSummary.filter(
+      (quiz) => quiz.responseStatus === 2
+    );
+
+    const allFailed = this.quizSummary.every(
+      (quiz) => quiz.responseStatus === 3
+    );
+
+    return allFailed || filteredQuizzes.every((quiz) => quiz.prizeAmount > 0);
   }
 
   navigateToGameSummary() {
