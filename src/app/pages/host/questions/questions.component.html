@@ -1,139 +1,133 @@
 <app-wrapper>
- 
-    <div
-      *ngIf="isLoading"
-      class="w-full h-full  flex flex-col justify-center mb-20 items-center gap-6"
-    >
-      <app-box-loader></app-box-loader>
-      <p class="text-2xl jungle-font mt-5 animate-pulse">{{LoaderText}}</p>
-    </div>
-
-    <div
-      *ngIf="!isLoading && questionList && questionList.length > 0"
-      class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
-    >
-      <div class="relative flex items-center justify-center">
-        <h1 class="jungle-font text-secondary004 text-4xl uppercase">Quiz</h1>
-      </div>
-
-      <div class="flex items-center gap-4 lg:gap-10">
-        <p
-          *ngFor="let question of questionList; let i = index"
-          class="py-1 px-2 lg:px-3 border-[2px] border-transparent rounded-lg text-white text-xs lg:text-sm"
-          [ngClass]="getQuestionClass(question, i)"
-        >
-          <span>{{ i + 1 }}</span>
-        </p>
-      </div>
-
-      <div class="grid grid-cols-5 w-full gap-2 lg:gap-0">
-        <div
-          class="flex flex-col items-center justify-center transition duration-700 ease-in-out w-full text-center"
-          [ngClass]="
-            revealAnswer
-              ? 'lg:col-span-3 col-span-full lg:-translate-x-5'
-              : 'col-span-full'
-          "
-        >
-          <div>
-            <p class="text-lg lg:text-2xl break-words">
-              {{ questionList[currentIndex].question }}
-            </p>
-          </div>
-          <div
-            class="flex items-center gap-4 px-1 lg:px-3 py-2 rounded-lg border-[2px ] border-slate-100 bg-timerGd text-white text-center my-3 timer"
-          >
-            <div class="flex flex-col gap-2">
-              <p class="text-lg lg:text-4xl"><span>00</span></p>
-              <p class="text-[5px] lg:text-[8px]">MINUTES</p>
-            </div>
-            <div class="flex flex-col gap-2 relative overflow-hidden">
-              <p class="text-lg lg:text-4xl relative flex items-center">
-                <span>0</span
-                ><span
-                  #count
-                  class="block transform translate-y-0 transition-transform duration-300"
-                  >0</span
-                >
-              </p>
-              <p class="text-[5px] lg:text-[8px]">SECONDS</p>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-center mt-2 md:mt-4">
-            <app-button
-              variant="primary"
-              [label]="getButtonLabel()"
-              className=" hover:scale-110 transition duration-700 ease-in-out "
-              [isDisabled]="isDisabled"
-              (onClick)="reveal()"
-            ></app-button>
-          </div>
-        </div>
-        <div
-          class="lg:col-span-2 col-span-full transition duration-700 ease-in-out flex items-center justify-center"
-          [ngClass]="
-            revealAnswer
-              ? 'opacity-100 translate-y-0'
-              : ' opacity-0 translate-y-10 pointer-events-none'
-          "
-        >
-          <div
-            class="border-[2px] border-transparent rounded-lg p-2 lg:p-4 shadow-inner shadow-gray-400 bg-slate-100 w-[80%] md:max-w-[70%] flex flex-col gap-2 lg:gap-4"
-          >
-            <p
-              
-              class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
-            >
-              <span>
-                {{ questionList[currentIndex].answerA }}
-              </span>
-            </p>
-            <p
-              
-              class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
-            >
-              <span>
-                {{ questionList[currentIndex].answerB }}
-              </span>
-            </p>
-            <p
-              
-              class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
-            >
-              <span>
-                {{ questionList[currentIndex].answerC }}
-              </span>
-            </p>
-
-            <div class="flex items-center gap-4 justify-center">
-              <button
-                class="border-red-400 bg-white border-[2px] rounded-lg w-full text-[8px] lg:text-sm p-2 hover:bg-red-50"
-                (click)="wrongAnswer()"
-              >
-                Wrong
-              </button>
-              <button
-                class="border-green-400 hover:bg-green-100 bg-white border-[2px] text-[8px] lg:text-sm rounded-lg w-full p-2"
-                (click)="correctAnswer()"
-              >
-                Correct
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
- 
+  <div
+    *ngIf="isLoading"
+    class="w-full h-full flex flex-col justify-center mb-20 items-center gap-6"
+  >
+    <app-box-loader></app-box-loader>
+    <p class="text-2xl jungle-font mt-5 animate-pulse">{{ LoaderText }}</p>
+  </div>
 
   <div
-     *ngIf="!isLoading && !questionList || questionList?.length === 0"
-    class="w-full  flex flex-col justify-center items-center gap-6"
+    *ngIf="!isLoading && questionList && questionList.length > 0"
+    class="w-full mt-14 md:mt-18 flex flex-col justify-start items-center gap-6"
   >
-    <p class="jungle-font text-2xl">{{errorMsg}}</p>
+    <div class="relative flex items-center justify-center">
+      <h1 class="jungle-font text-secondary004 text-4xl uppercase">Quiz</h1>
+    </div>
+
+    <div class="flex items-center gap-4 lg:gap-10">
+      <p
+        *ngFor="let question of questionList; let i = index"
+        class="py-1 px-2 lg:px-3 border-[2px] border-transparent rounded-lg text-white text-xs lg:text-sm"
+        [ngClass]="getQuestionClass(question, i)"
+      >
+        <span>{{ i + 1 }}</span>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-5 w-full gap-2 lg:gap-0">
+      <div
+        class="flex flex-col items-center justify-center transition duration-700 ease-in-out w-full text-center"
+        [ngClass]="
+          revealAnswer
+            ? 'lg:col-span-3 col-span-full lg:-translate-x-5'
+            : 'col-span-full'
+        "
+      >
+        <div>
+          <p class="text-lg lg:text-2xl break-words">
+            {{ questionList[currentIndex].question }}
+          </p>
+        </div>
+        <div
+          class="flex items-center gap-4 px-1 lg:px-3 py-2 rounded-lg border-[2px ] border-slate-100 bg-timerGd text-white text-center my-3 timer"
+        >
+          <div class="flex flex-col gap-2">
+            <p class="text-lg lg:text-4xl"><span>00</span></p>
+            <p class="text-[5px] lg:text-[8px]">MINUTES</p>
+          </div>
+          <div class="flex flex-col gap-2 relative overflow-hidden">
+            <p class="text-lg lg:text-4xl relative flex items-center">
+              <span>0</span
+              ><span
+                #count
+                class="block transform translate-y-0 transition-transform duration-300"
+                >0</span
+              >
+            </p>
+            <p class="text-[5px] lg:text-[8px]">SECONDS</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center mt-2 md:mt-4">
+          <app-button
+            variant="primary"
+            [label]="getButtonLabel()"
+            className=" hover:scale-110 transition duration-700 ease-in-out "
+            [isDisabled]="isDisabled || (revealAnswer && !answerSelected)"
+            (onClick)="reveal()"
+          ></app-button>
+        </div>
+      </div>
+      <div
+        class="lg:col-span-2 col-span-full transition duration-700 ease-in-out flex items-center justify-center"
+        [ngClass]="
+          revealAnswer
+            ? 'opacity-100 translate-y-0'
+            : ' opacity-0 translate-y-10 pointer-events-none'
+        "
+      >
+        <div
+          class="border-[2px] border-transparent rounded-lg p-2 lg:p-4 shadow-inner shadow-gray-400 bg-slate-100 w-[80%] md:max-w-[70%] flex flex-col gap-2 lg:gap-4"
+        >
+          <p
+            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
+          >
+            <span>
+              {{ questionList[currentIndex].answerA }}
+            </span>
+          </p>
+          <p
+            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
+          >
+            <span>
+              {{ questionList[currentIndex].answerB }}
+            </span>
+          </p>
+          <p
+            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
+          >
+            <span>
+              {{ questionList[currentIndex].answerC }}
+            </span>
+          </p>
+
+          <div class="flex items-center gap-4 justify-center">
+            <button
+              class="border-red-400 bg-white border-[2px] rounded-lg w-full text-[8px] lg:text-sm p-2 hover:bg-red-50"
+              (click)="wrongAnswer()"
+            >
+              Wrong
+            </button>
+            <button
+              class="border-green-400 hover:bg-green-100 bg-white border-[2px] text-[8px] lg:text-sm rounded-lg w-full p-2"
+              (click)="correctAnswer()"
+            >
+              Correct
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="(!isLoading && !questionList) || questionList?.length === 0"
+    class="w-full flex flex-col justify-center items-center gap-6"
+  >
+    <p class="jungle-font text-2xl">{{ errorMsg }}</p>
   </div>
 </app-wrapper>
-
 
 <!-- success modals -->
 <app-correct-modal
@@ -148,7 +142,6 @@
   [showModal]="showSuccessModalThree"
   (close)="closeSuccessModal()"
 ></app-correct-modal-three>
-
 
 <!-- fail modals -->
 <app-fail-modal

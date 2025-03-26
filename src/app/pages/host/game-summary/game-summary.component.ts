@@ -16,6 +16,8 @@ export class GameSummaryComponent {
   errorMsg!: string;
   episodeId!: string | null;
   participantId!: string | null;
+  isWon: boolean = true;
+  message:string = '';
   constructor(
     private _router: Router,
     private _storageService: StorageService,
@@ -51,7 +53,15 @@ export class GameSummaryComponent {
           console.log(response);
           if (response.success === true) {
             this.gameSummary = response.data;
-            setTimeout(() => this.launchConfetti(), 0);
+            if (response.data.totalPrizeAmount > 0) {
+              setTimeout(() => this.launchConfetti(), 0);
+              this.isWon = true;
+              this.message = 'congratulations'
+            } else {
+              this.isWon = false;
+              this.message = '🍀 Better luck next time! 🍀';
+
+            }
 
             this.isLoading = false;
           } else {
