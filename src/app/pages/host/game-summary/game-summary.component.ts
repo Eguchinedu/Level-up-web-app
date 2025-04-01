@@ -50,7 +50,7 @@ export class GameSummaryComponent {
       })
       .subscribe({
         next: (response) => {
-          console.log(response);
+          
           if (response.success === true) {
             this.gameSummary = response.data;
             if (response.data.totalPrizeAmount > 0) {

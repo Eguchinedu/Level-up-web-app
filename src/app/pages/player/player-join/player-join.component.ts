@@ -72,7 +72,6 @@ export class PlayerJoinComponent {
   }
 
   submitForm() {
-    console.log(this.joinForm.getRawValue());
     if (this.joinForm.valid) {
       this.isLoading = true;
       const form = this.joinForm.getRawValue();

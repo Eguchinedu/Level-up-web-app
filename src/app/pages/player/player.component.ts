@@ -13,7 +13,7 @@ export class PlayerComponent {
   }
 
   ngOnInit(): void {
-    this._storageService.setPlayerRole('player')
+ 
     
   }
 

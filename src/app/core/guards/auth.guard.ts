@@ -10,12 +10,9 @@ export const authGuard: CanActivateFn = (route, state) => {
   const role = storageService.getPlayerRole();
   const isLoggedIn = storageService.isLoggedIn();
 
-  if (role === 'player') {
-    router.navigate(['/404']);
-    return false;
-  }
 
-  if (role === 'host' && isLoggedIn) {
+
+  if (isLoggedIn) {
     router.navigate(['/host']);
     return false;
   }

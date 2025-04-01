@@ -10,15 +10,10 @@ export const hostGuard: CanActivateFn = (route, state) => {
   const role = storageService.getPlayerRole();
   const isLoggedIn = storageService.isLoggedIn();
 
-  if (role === 'host' && isLoggedIn) {
-    return true;
-  }
-
-  if (role !== 'host') {
-    router.navigate(['/404']);
-  } else if (role === 'host' && !isLoggedIn) {
+  if (!isLoggedIn) {
     router.navigate(['/auth/login']);
+    return false;
   }
 
-  return false;
+  return true;
 };

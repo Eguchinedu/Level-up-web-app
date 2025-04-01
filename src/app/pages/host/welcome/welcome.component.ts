@@ -87,7 +87,7 @@ export class WelcomeComponent {
         }
       },
       error: (err: Error) => {
-        console.error(err);
+    
         this.isLoading = false;
         this.errorMsg = 'Failed to load episode id';
       },

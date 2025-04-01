@@ -12,7 +12,7 @@ export const playerGuard: CanActivateFn = (route, state) => {
 
   if (role === 'host') {
     router.navigate(['/host/welcome']);
-    
+
     return false;
   }
 

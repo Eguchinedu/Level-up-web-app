@@ -3,6 +3,7 @@ import { SharedModule } from '../../../shared/shared.module';
 import { Router } from '@angular/router';
 import { animate } from 'motion';
 import { StorageService } from '../../../core/services/storage.service';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-page-not-found',
@@ -16,7 +17,8 @@ export class PageNotFoundComponent {
   playerEpisodeId!: string | null;
   constructor(
     private _router: Router,
-    private _storageService: StorageService
+    private _storageService: StorageService,
+    private _location : Location
   ) {}
 
   @ViewChild('notfound', { static: false }) notfound!: ElementRef;
@@ -44,14 +46,7 @@ export class PageNotFoundComponent {
     );
   }
 
-  backToQuiz() {
-    if (!this.role) return;
-    console.log(this.role)
-    if (this.role === 'host') {
-      this._router.navigate(['/host/welcome']);
-    }
-    if (this.role === 'player') {
-      this._router.navigate(['/player/join-quiz/', this.playerEpisodeId]);
-    }
+  goBack() {
+  this._location.back();
   }
 }

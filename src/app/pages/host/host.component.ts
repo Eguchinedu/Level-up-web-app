@@ -12,7 +12,7 @@ export class HostComponent {
   showLogout: boolean = false;
   participantId!: string | null;
   hideButtons: boolean = false;
-  private hiddenRoutes: string[] = [ '/host/welcome', '/host/pick-player'];
+  private hiddenRoutes: string[] = ['/host/welcome', '/host/pick-player'];
   constructor(
     private _storageService: StorageService,
     private _authService: AuthService,
@@ -22,18 +22,16 @@ export class HostComponent {
   }
 
   ngOnInit(): void {
-    this._storageService.setPlayerRole('host');
-
     const isLoggedIn = this._storageService.isLoggedIn();
     if (isLoggedIn) {
       this.showLogout = true;
     }
 
-     this._router.events.subscribe((event) => {
-       if (event instanceof NavigationEnd) {
-         this.hideButtons = this.hiddenRoutes.includes(event.url);
-       }
-     });
+    this._router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.hideButtons = this.hiddenRoutes.includes(event.url);
+      }
+    });
   }
 
   repickPlayer() {

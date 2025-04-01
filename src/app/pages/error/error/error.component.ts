@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { StorageService } from '../../../core/services/storage.service';
 import { animate } from 'motion';
 import { SharedModule } from '../../../shared/shared.module';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-error',
@@ -19,7 +20,8 @@ export class ErrorComponent {
   constructor(
     private route: ActivatedRoute,
     private _router: Router,
-    private _storageService: StorageService
+    private _storageService: StorageService,
+    private _location : Location
   ) {
     this.route.queryParams.subscribe((params) => {
       if (params['message']) {
@@ -48,23 +50,13 @@ export class ErrorComponent {
     );
   }
 
-  backToQuiz() {
-    if (!this.role) return;
-
-    if (this.role === 'host') {
-      this._router.navigate(['/host/welcome']);
-    }
-    if (this.role === 'player') {
-      this._router.navigate(['/player/join-quiz/', this.playerEpisodeId]);
-    }
-  }
 
   tryAgain() {
     if (this.lastUrl) {
-      localStorage.removeItem('lastUrl'); // Clear stored URL
+      localStorage.removeItem('lastUrl'); 
       this._router.navigateByUrl(this.lastUrl);
     } else {
-      this.backToQuiz();
+        this._location.back();
     }
   }
 

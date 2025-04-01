@@ -70,7 +70,7 @@ export class PrizeModalComponent {
       })
       .subscribe({
         next: (response) => {
-          console.log(response);
+          
           if (response.success === true) {
             this.isFlipped = true;
             setTimeout(() => {

@@ -68,7 +68,7 @@ export class BoxSelectionComponent {
       })
       .subscribe({
         next: (response) => {
-          console.log(response);
+      
           if (response.success === true) {
             this.prizeBoxes = response.data.prizes || [];
             this.selectionLeft = response.data.selectionLeft || 0;

@@ -69,7 +69,7 @@ export class QuestionsComponent {
       })
       .subscribe({
         next: (response) => {
-          console.log(response);
+         
           if (response.success === true) {
             this.questionList = response.data.questions || [];
             this.animateTimer();
@@ -116,7 +116,6 @@ export class QuestionsComponent {
       if (this.currentIndex !== this.questionList.length - 1) {
         this.currentIndex++;
 
-        console.log(this.answers);
         this.animateTimer();
       } else {
         this.submitAnswers();
@@ -134,10 +133,9 @@ export class QuestionsComponent {
       answers: this.answers,
     };
 
-    console.log(data);
     this._gameService.submitAnswers(data).subscribe({
       next: (response) => {
-        console.log(response);
+  
         if (response.success) {
           this.isLoading = false;
           this.LoaderText = '';
