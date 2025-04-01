@@ -86,7 +86,7 @@ export class UserSelectComponent {
     if (!this.episodeId) return;
     this._gameService.getParticipants(this.episodeId).subscribe({
       next: (response) => {
-        console.log(response);
+        
         if (
           response.totalParticipantsInEpisode > 0 &&
           this.currentScreen.value !== 'third' &&
@@ -112,7 +112,7 @@ export class UserSelectComponent {
         this.selectedPlayer = response.selectedParticipantId;
       },
       error: (err: Error) => {
-        console.error(err);
+      
       },
     });
   }
@@ -140,7 +140,7 @@ export class UserSelectComponent {
       !this.profilejointhree
     ) {
       if (retries > 0) {
-        console.warn('Profile not ready, retrying...');
+       
         setTimeout(() => this.waitForanimateUserProfiles(retries - 1), 100);
       } else {
         console.error('Profile element failed to initialize.');
@@ -250,14 +250,13 @@ export class UserSelectComponent {
     setTimeout(() => {
       this._gameService.getParticipants(this.episodeId!).subscribe({
         next: (response) => {
-          console.log(response);
           this.selectedPlayer = response.selectedParticipantId;
           animation.stop();
           this.currentScreen.next('last');
           this.launchConfetti();
         },
         error: (err: Error) => {
-          console.error(err);
+          
         },
       });
     }, 10000);

@@ -64,7 +64,7 @@ export class QuizSummaryComponent {
       })
       .subscribe({
         next: (response) => {
-          console.log(response);
+        
           if (response.success === true) {
             this.quizSummary = response.data || [];
 

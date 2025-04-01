@@ -1,4 +1,4 @@
 export const environment = {
-  baseUrl: 'https://imprinno-001-site1.ntempurl.com/api/',
+  baseUrl: 'https://pick-the-prize-app-asbdhqesabc2a0ew.uksouth-01.azurewebsites.net/api/',
   cryptoKey: 'PICK_THE_PRIZE_001',
 };

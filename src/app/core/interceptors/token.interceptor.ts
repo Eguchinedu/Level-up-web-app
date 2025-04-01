@@ -16,7 +16,7 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   return next(modifiedRequest).pipe(
     catchError((error) => {
       if (error.status === 401) {
-        console.error('Unauthorized request, logging out.');
+        
 
         authService.logout();
       }
