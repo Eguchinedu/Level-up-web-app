@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { StorageService } from '../../../core/services/storage.service';
 import { Clipboard } from '@angular/cdk/clipboard';
+import { GameConstants } from '../../../core/constants/gameConstants';
 
 
 @Component({
@@ -21,7 +22,7 @@ export class WrapperComponent {
   }
   copyToClipboard() {
     if (this.episodeId) {
-      const url = `https://level-up-web-app.web.app/player/join-quiz/${this.episodeId}`;
+      const url = `${GameConstants.joinLink}${this.episodeId}`;
       this.clipboard.copy(url);
       this.copySuccess = true;
 
