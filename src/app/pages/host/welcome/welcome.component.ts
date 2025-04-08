@@ -5,6 +5,8 @@ import { GameService } from '../../../core/services/game.service';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { StorageService } from '../../../core/services/storage.service';
 import { IGetPrize } from '../../../core/interfaces/game';
+import { SoundService } from '../../../core/services/sound.service';
+import { GameConstants } from '../../../core/constants/gameConstants';
 
 @Component({
   selector: 'app-welcome',
@@ -26,15 +28,16 @@ export class WelcomeComponent {
   content_two = viewChild.required<ElementRef>('content_two');
   background = viewChild.required<ElementRef>('background');
 
- 
   constructor(
     private _router: Router,
     private _gameService: GameService,
     private _storageService: StorageService,
-    private clipboard: Clipboard
+    private clipboard: Clipboard,
+    private _soundService: SoundService
   ) {}
 
   ngOnInit() {
+    this._soundService.playGameStartSound();
     this._storageService.removeHostEpisodeId();
     this._storageService.removeParticipantId();
     localStorage.removeItem('quizState');
@@ -71,6 +74,9 @@ export class WelcomeComponent {
       { duration: 1 }
     );
   }
+  ngOnDestroy(): void {
+    this._soundService.stopAudio(); 
+  }
 
   getEpisodeId() {
     this.isLoading = true;
@@ -87,7 +93,6 @@ export class WelcomeComponent {
         }
       },
       error: (err: Error) => {
-    
         this.isLoading = false;
         this.errorMsg = 'Failed to load episode id';
       },
@@ -96,7 +101,7 @@ export class WelcomeComponent {
 
   copyToClipboard() {
     if (this.episodeId) {
-      const url = `https://level-up-web-app.web.app/player/join-quiz/${this.episodeId}`;
+      const url = `${GameConstants.joinLink}${this.episodeId}`;
       this.clipboard.copy(url);
       this.copySuccess = true;
 
