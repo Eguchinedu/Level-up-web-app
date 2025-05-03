@@ -15,6 +15,7 @@ import {
   ISubmit,
   ISubmitQuestions,
 } from '../../../core/interfaces/game';
+import { SoundService } from '../../../core/services/sound.service';
 
 @Component({
   selector: 'app-questions',
@@ -43,7 +44,8 @@ export class QuestionsComponent {
     private _router: Router,
     private _storageService: StorageService,
     private _gameService: GameService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private _soundService: SoundService
   ) {}
 
   @ViewChild('count', { static: false }) count!: ElementRef;
@@ -192,7 +194,7 @@ export class QuestionsComponent {
     this.showSuccessModal = false;
     this.showSuccessModalTwo = false;
     this.showSuccessModalThree = false;
-
+this._soundService.play('correct');
     const currentQuestion = this.questionList[this.currentIndex];
     // currentQuestion.responseStatus = 2;
     this.answerSelected = true;
@@ -214,6 +216,7 @@ export class QuestionsComponent {
     this.showFailModalTwo = false;
     const currentQuestion = this.questionList[this.currentIndex];
     // currentQuestion.responseStatus = 3;
+this._soundService.play('wrong');
 
     this.updateAnswer(currentQuestion.quizId, 3);
     this.answerSelected = true;

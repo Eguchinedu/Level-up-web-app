@@ -10,6 +10,7 @@ import { animate, hover, stagger } from 'motion';
 import { ISelect } from '../../../core/interfaces/game';
 import { GameService } from '../../../core/services/game.service';
 import { StorageService } from '../../../core/services/storage.service';
+import { SoundService } from '../../../core/services/sound.service';
 
 @Component({
   selector: 'app-quiz-summary',
@@ -27,7 +28,8 @@ export class QuizSummaryComponent {
     private _router: Router,
 
     private _storageService: StorageService,
-    private _gameService: GameService
+    private _gameService: GameService,
+    private _soundService: SoundService
   ) {}
 
   @ViewChildren('summaryCard') summaryCards!: QueryList<ElementRef>;
@@ -69,6 +71,16 @@ export class QuizSummaryComponent {
             this.quizSummary = response.data || [];
 
             setTimeout(() => this.animateSummaryCards(), 0);
+             const correctAnswers = this.quizSummary.filter(
+               (quiz) => quiz.responseStatus === 2
+             ).length;
+
+             // Play corresponding sound based on correct answers
+             if (correctAnswers === 5) {
+               this._soundService.play('fiveFive');
+             } else {
+               this._soundService.play('fiveBelow');
+             }
 
             this.isLoading = false;
           } else {

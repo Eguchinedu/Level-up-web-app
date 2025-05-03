@@ -12,6 +12,7 @@ import confetti from 'canvas-confetti';
 import { animate } from 'motion';
 import { IGetPrize } from '../../../../core/interfaces/game';
 import { GameService } from '../../../../core/services/game.service';
+import { SoundService } from '../../../../core/services/sound.service';
 
 @Component({
   selector: 'app-prize-modal',
@@ -29,7 +30,11 @@ export class PrizeModalComponent {
   isLoading: boolean = false;
   errorMsg!: string;
 
-  constructor(private _router: Router, private _gameService: GameService) {}
+  constructor(
+    private _router: Router,
+    private _gameService: GameService,
+    private _soundService: SoundService
+  ) {}
 
   closeModal() {
     this.isFlipped = false;
@@ -49,7 +54,7 @@ export class PrizeModalComponent {
   }
 
   handleYesClick(): void {
-    this.pickPrize()
+    this.pickPrize();
   }
 
   handleNoClick(): void {
@@ -60,7 +65,7 @@ export class PrizeModalComponent {
 
   pickPrize() {
     this.isLoading = true;
-    if(!this.box) return;
+    if (!this.box) return;
     this._gameService
       .pickPrize({
         episodeId: this.box.episodeId,
@@ -70,11 +75,12 @@ export class PrizeModalComponent {
       })
       .subscribe({
         next: (response) => {
-          
           if (response.success === true) {
             this.isFlipped = true;
+
             setTimeout(() => {
               this.launchConfetti();
+              this.playPrizeSound();
             }, 1000);
 
             this.isLoading = false;
@@ -85,8 +91,7 @@ export class PrizeModalComponent {
         },
         error: (err: Error) => {
           this.errorMsg = 'Failed to pick prize box';
-            this.isLoading = false;
-
+          this.isLoading = false;
         },
       });
   }
@@ -121,5 +126,26 @@ export class PrizeModalComponent {
     };
 
     frame();
+  }
+
+  private playPrizeSound(): void {
+    if (!this.box) return;
+
+    switch (this.box.prizeAmount) {
+      case 1000:
+        this._soundService.play('sound1k');
+        break;
+      case 2000:
+        this._soundService.play('sound2k');
+        break;
+      case 5000:
+        this._soundService.play('sound5k');
+        break;
+      case 10000:
+        this._soundService.play('sound10k');
+        break;
+      default:
+        break;
+    }
   }
 }

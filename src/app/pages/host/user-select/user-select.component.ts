@@ -13,6 +13,7 @@ import confetti from 'canvas-confetti';
 import { Router } from '@angular/router';
 import { GameService } from '../../../core/services/game.service';
 import { StorageService } from '../../../core/services/storage.service';
+import { SoundService } from '../../../core/services/sound.service';
 
 @Component({
   selector: 'app-user-select',
@@ -47,7 +48,7 @@ export class UserSelectComponent {
   ngOnInit() {
     this.episodeId = this._storageService.getHostEpisodeId();
     this.getParticipants();
-
+this._soundService.play('introMessage');
     this.currentScreen.subscribe((screen) => {
       if (screen === 'second' || screen === 'first') {
         this.startAutoUpdate();
@@ -79,7 +80,8 @@ export class UserSelectComponent {
     private cdr: ChangeDetectorRef,
     private _router: Router,
     private _gameService: GameService,
-    private _storageService: StorageService
+    private _storageService: StorageService,
+    private _soundService: SoundService
   ) {}
 
   getParticipants() {
@@ -247,6 +249,8 @@ export class UserSelectComponent {
       { duration: 0.3, repeat: Infinity, ease: 'linear' }
     );
 
+    this._soundService.play('randomSelect');
+
     setTimeout(() => {
       this._gameService.getParticipants(this.episodeId!).subscribe({
         next: (response) => {
@@ -259,7 +263,7 @@ export class UserSelectComponent {
           
         },
       });
-    }, 10000);
+    }, 17000);
   }
 
   launchConfetti(): void {
@@ -287,5 +291,6 @@ export class UserSelectComponent {
   startGame() {
     this._router.navigate(['/host/game-rules']);
     this._storageService.storeParticipantId(this.selectedPlayer);
+    this._soundService.play('congratulations');
   }
 }

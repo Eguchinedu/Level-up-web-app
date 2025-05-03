@@ -4,6 +4,7 @@ import { IGetPrize } from '../../../core/interfaces/game';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GameService } from '../../../core/services/game.service';
 import { StorageService } from '../../../core/services/storage.service';
+import { SoundService } from '../../../core/services/sound.service';
 
 @Component({
   selector: 'app-box-selection',
@@ -27,12 +28,14 @@ export class BoxSelectionComponent {
     private _router: Router,
     private _route: ActivatedRoute,
     private _storageService: StorageService,
-    private _gameService: GameService
+    private _gameService: GameService,
+    private _soundService: SoundService
   ) {}
 
   ngOnInit(): void {
     this.episodeId = this._storageService.getHostEpisodeId();
     this.participantId = this._storageService.getParticipantId();
+
     this._route.paramMap.subscribe((params) => {
       const id = params.get('quizId');
       if (!id) return;
@@ -68,10 +71,10 @@ export class BoxSelectionComponent {
       })
       .subscribe({
         next: (response) => {
-      
           if (response.success === true) {
             this.prizeBoxes = response.data.prizes || [];
             this.selectionLeft = response.data.selectionLeft || 0;
+            this._soundService.play('pickNumber');
             setTimeout(() => this.animatePrizeBoxes(), 0);
 
             this.isLoading = false;

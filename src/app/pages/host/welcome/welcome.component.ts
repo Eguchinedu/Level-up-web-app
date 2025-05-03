@@ -37,7 +37,6 @@ export class WelcomeComponent {
   ) {}
 
   ngOnInit() {
-    this._soundService.playGameStartSound();
     this._storageService.removeHostEpisodeId();
     this._storageService.removeParticipantId();
     localStorage.removeItem('quizState');
@@ -73,9 +72,6 @@ export class WelcomeComponent {
       },
       { duration: 1 }
     );
-  }
-  ngOnDestroy(): void {
-    this._soundService.stopAudio(); 
   }
 
   getEpisodeId() {
@@ -146,6 +142,7 @@ export class WelcomeComponent {
     if (this.episodeId) {
       this._storageService.storeHostEpisodeId(this.episodeId);
       this._router.navigate(['/host/pick-player']);
+      this._soundService.play('introMessage');
     } else {
       this.errorMsg = 'No episode Id found';
     }
