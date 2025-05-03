@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { ICalcTotalPrize } from '../../../core/interfaces/game';
 import { GameService } from '../../../core/services/game.service';
 import { StorageService } from '../../../core/services/storage.service';
+import { SoundService } from '../../../core/services/sound.service';
 
 @Component({
   selector: 'app-game-summary',
@@ -21,7 +22,8 @@ export class GameSummaryComponent {
   constructor(
     private _router: Router,
     private _storageService: StorageService,
-    private _gameService: GameService
+    private _gameService: GameService,
+    private _soundService: SoundService
   ) {}
 
   endGame() {
@@ -50,7 +52,7 @@ export class GameSummaryComponent {
       })
       .subscribe({
         next: (response) => {
-          
+          this._soundService.play('outroMessage');
           if (response.success === true) {
             this.gameSummary = response.data;
             if (response.data.totalPrizeAmount > 0) {

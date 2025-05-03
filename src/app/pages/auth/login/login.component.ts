@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { StorageService } from '../../../core/services/storage.service';
+import { SoundService } from '../../../core/services/sound.service';
 
 @Component({
   selector: 'app-login',
@@ -21,7 +22,8 @@ export class LoginComponent {
     private router: Router,
 
     private _authService: AuthService,
-    private _storageService: StorageService
+    private _storageService: StorageService,
+    private _soundService: SoundService
   ) {
     this.loginForm = this.fb.group({
       email: [
@@ -58,6 +60,7 @@ export class LoginComponent {
             this._storageService.storeTokenLocal(response.token);
 
             this.router.navigate(['/host/welcome']);
+            this._soundService.play('gameStart');
 
             this.isLoading = false;
           } else {
