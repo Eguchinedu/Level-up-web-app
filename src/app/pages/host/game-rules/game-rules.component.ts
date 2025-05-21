@@ -12,6 +12,6 @@ export class GameRulesComponent {
 
   nextPage() {
     this._router.navigate(['/host/questions']);
-    this._soundService.stopAllAudio();
+    // this._soundService.stopAllAudio();
   }
 }

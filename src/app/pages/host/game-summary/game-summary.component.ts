@@ -18,7 +18,9 @@ export class GameSummaryComponent {
   episodeId!: string | null;
   participantId!: string | null;
   isWon: boolean = true;
-  message:string = '';
+  message: string = '';
+  private confettiStop = false;
+
   constructor(
     private _router: Router,
     private _storageService: StorageService,
@@ -58,11 +60,10 @@ export class GameSummaryComponent {
             if (response.data.totalPrizeAmount > 0) {
               setTimeout(() => this.launchConfetti(), 0);
               this.isWon = true;
-              this.message = 'congratulations'
+              this.message = 'congratulations';
             } else {
               this.isWon = false;
               this.message = '🍀 Better luck next time! 🍀';
-
             }
 
             this.isLoading = false;
@@ -77,25 +78,47 @@ export class GameSummaryComponent {
       });
   }
 
-  launchConfetti(): void {
-    const duration = 7 * 1000;
-    const end = Date.now() + duration;
+  // launchConfetti(): void {
+  //   const duration = 7 * 1000;
+  //   const end = Date.now() + duration;
 
+  //   const frame = () => {
+  //     confetti({
+  //       particleCount: 5,
+  //       startVelocity: 30,
+  //       spread: 360,
+  //       origin: {
+  //         x: Math.random(),
+  //         y: Math.random() - 0.2,
+  //       },
+  //     });
+  //     if (Date.now() < end) {
+  //       requestAnimationFrame(frame);
+  //     }
+  //   };
+
+  //   frame();
+  // }
+  launchConfetti(): void {
     const frame = () => {
+      if (this.confettiStop) return;
+
       confetti({
-        particleCount: 5,
-        startVelocity: 30,
+        particleCount: 2,
+        startVelocity: 25,
         spread: 360,
         origin: {
           x: Math.random(),
           y: Math.random() - 0.2,
         },
       });
-      if (Date.now() < end) {
-        requestAnimationFrame(frame);
-      }
+
+      requestAnimationFrame(frame);
     };
 
     frame();
+  }
+  ngOnDestroy(): void {
+    this.confettiStop = true;
   }
 }

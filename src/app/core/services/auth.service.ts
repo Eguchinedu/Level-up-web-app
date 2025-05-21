@@ -6,6 +6,7 @@ import { environment } from '../../../environments/environment.development';
 import { APIConstant } from '../constants/APIConstants';
 import { catchError, Observable, throwError } from 'rxjs';
 import { Router } from '@angular/router';
+import { SoundService } from './sound.service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +15,8 @@ export class AuthService {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private _soundService: SoundService
   ) {}
 
   private handleError(error: HttpErrorResponse): Observable<never> {
@@ -45,5 +47,8 @@ export class AuthService {
   logout() {
     this.storageService.clearStorage();
     this.router.navigate(['/auth/login']);
+    this._soundService.stopAllAudio();
+    localStorage.removeItem('lastBgMusicKey');
+
   }
 }

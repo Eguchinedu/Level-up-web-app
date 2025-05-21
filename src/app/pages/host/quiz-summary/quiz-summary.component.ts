@@ -23,6 +23,8 @@ export class QuizSummaryComponent {
   errorMsg!: string;
   episodeId!: string | null;
   participantId!: string | null;
+  hasPlayedSound: boolean = false;
+  private SOUND_PLAYED_KEY = 'quiz-summary-sound-played';
 
   constructor(
     private _router: Router,
@@ -66,22 +68,31 @@ export class QuizSummaryComponent {
       })
       .subscribe({
         next: (response) => {
-        
           if (response.success === true) {
             this.quizSummary = response.data || [];
 
             setTimeout(() => this.animateSummaryCards(), 0);
-             const correctAnswers = this.quizSummary.filter(
-               (quiz) => quiz.responseStatus === 2
-             ).length;
+            const correctAnswers = this.quizSummary.filter(
+              (quiz) => quiz.responseStatus === 2
+            ).length;
 
-             // Play corresponding sound based on correct answers
-             if (correctAnswers === 5) {
-               this._soundService.play('fiveFive');
-             } else {
-               this._soundService.play('fiveBelow');
-             }
+            const somePrizesUnclaimed = this.quizSummary.some(
+              (quiz) => quiz.prizeAmount <= 0
+            );
 
+            const soundPlayedKey = `${this.SOUND_PLAYED_KEY}_${this.episodeId}_${this.participantId}`;
+            const hasPlayed =
+              this._storageService.getSoundPlayedKey(soundPlayedKey);
+
+            if (!hasPlayed && somePrizesUnclaimed) {
+              if (correctAnswers === 5) {
+                this._soundService.play('fiveFive');
+              } else {
+                this._soundService.play('fiveBelow');
+              }
+
+              this._storageService.storeSoundPlayedKey(soundPlayedKey, 'true');
+            }
             this.isLoading = false;
           } else {
             this.errorMsg = response.errorReason;

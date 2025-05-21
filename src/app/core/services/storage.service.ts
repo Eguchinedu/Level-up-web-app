@@ -70,6 +70,17 @@ export class StorageService {
     return localStorage.getItem('playerEpisodeId');
   }
 
+  storeSoundPlayedKey(key: string, value: string): void {
+    localStorage.setItem(key, value);
+  }
+  removeSoundPlayedKey(key: string) {
+    localStorage.removeItem(key);
+  }
+
+  getSoundPlayedKey(key: string): string | null {
+    return localStorage.getItem(key);
+  }
+
   storeParticipantId(value: string): void {
     localStorage.setItem('participantId', value);
   }
