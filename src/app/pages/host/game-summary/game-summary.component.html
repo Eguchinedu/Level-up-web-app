@@ -16,7 +16,7 @@
     ></canvas>
     <div>
       <h1 class="jungle-font text-secondary004 text-4xl uppercase">
-        {{message}}
+        {{ message }}
       </h1>
     </div>
 
@@ -50,10 +50,11 @@
           #coin_two
         />
       </div>
-
-      <p class="text-4xl absolute text-white mt-2 font-bold top-1/2 shadow">
-        {{ gameSummary.totalPrizeAmount | formatCurrency }}
-      </p>
+      <div class="absolute bg-primaryGd002 p-3 border-[5px] rounded-xl border-slate-100 top-1/2 mt-2">
+        <p class="text-5xl text-white font-bold shadow">
+          {{ gameSummary.totalPrizeAmount | formatCurrency }}
+        </p>
+      </div>
     </div>
 
     <div class="flex items-center justify-center mt-2">

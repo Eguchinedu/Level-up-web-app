@@ -13,6 +13,7 @@ import { FormatCurrencyPipe } from './pipes/format-currency.pipe';
 import { CorrectModalTwoComponent } from './reuseable-components/modals/correct-modal-two/correct-modal-two.component';
 import { CorrectModalThreeComponent } from './reuseable-components/modals/correct-modal-three/correct-modal-three.component';
 import { FailModalTwoComponent } from './reuseable-components/modals/fail-modal-two/fail-modal-two.component';
+import { MusicButtonComponent } from './reuseable-components/music-button/music-button.component';
 
 
 
@@ -29,6 +30,7 @@ import { FailModalTwoComponent } from './reuseable-components/modals/fail-modal-
     CorrectModalTwoComponent,
     CorrectModalThreeComponent,
     FailModalTwoComponent,
+    MusicButtonComponent,
   ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule],
   exports: [

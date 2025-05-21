@@ -13,6 +13,7 @@ export class HostComponent {
   showLogout: boolean = false;
   participantId!: string | null;
   hideButtons: boolean = false;
+  showPlayMusicButton: boolean = false;
   private hiddenRoutes: string[] = ['/host/welcome', '/host/pick-player'];
   constructor(
     private _storageService: StorageService,
@@ -29,8 +30,6 @@ export class HostComponent {
     if (this._soundService.isSoundMuted()) {
       this._soundService.pauseAudio();
     } else {
-      // Resume whatever sound was playing before muting
-      // No need to call `play()` here — it resumes automatically in `setMute(false)`
     }
   }
 
@@ -39,6 +38,15 @@ export class HostComponent {
   }
 
   ngOnInit(): void {
+    setTimeout(() => {
+      if (
+        !this._soundService['bgAudio'] ||
+        this._soundService['bgAudio'].paused
+      ) {
+        this.showPlayMusicButton = true;
+      }
+    }, 200);
+
     const isLoggedIn = this._storageService.isLoggedIn();
     if (isLoggedIn) {
       this.showLogout = true;
@@ -47,7 +55,6 @@ export class HostComponent {
     this._router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.hideButtons = this.hiddenRoutes.includes(event.url);
-        console.log(this.hideButtons);
       }
     });
   }
@@ -60,5 +67,10 @@ export class HostComponent {
   logOut() {
     this._authService.logout();
     this._soundService.stopAllAudio();
+  }
+
+  playBackgroundMusic(): void {
+    this._soundService.playBackgroundMusic('gameStart');
+    this.showPlayMusicButton = false;
   }
 }

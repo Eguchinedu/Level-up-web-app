@@ -23,4 +23,15 @@
   </div>
 
   <router-outlet></router-outlet>
+
+  <div class="fixed bottom-4 w-full flex items-center justify-center z-50">
+    <button
+      *ngIf="showPlayMusicButton"
+      (click)="playBackgroundMusic()"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-xl shadow-lg animate-slide-up transition-all duration-500 flex items-center gap-2 text-xs md:text-sm cursor-pointer"
+    >
+      <span><i class="bi bi-play-fill"></i></span
+      ><span class="whitespace-nowrap">Play Background Music</span>
+    </button>
+  </div>
 </div>

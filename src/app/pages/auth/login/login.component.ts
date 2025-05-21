@@ -60,7 +60,7 @@ export class LoginComponent {
             this._storageService.storeTokenLocal(response.token);
 
             this.router.navigate(['/host/welcome']);
-            this._soundService.play('gameStart');
+            this._soundService.playBackgroundMusic('gameStart');
 
             this.isLoading = false;
           } else {

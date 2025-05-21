@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -6,17 +7,17 @@ export class SoundService {
   private basePath = 'assets/sounds/';
   private isMuted = false;
 
-  private activeEffectAudio?: HTMLAudioElement;
-  private currentKey?: string; // Track which sound is active
+  private bgAudio?: HTMLAudioElement; // 🔊 Background loop
+  private effectAudio?: HTMLAudioElement; // 🔊 Sound effects
+  private currentEffectKey?: string;
 
   private soundMap: Record<string, { file: string; loop?: boolean }> = {
     gameStart: { file: 'game-start.wav', loop: true },
     introMessage: { file: 'LNGS_v2.mp3', loop: true },
     outroMessage: { file: 'LNGS_outroMessage.mp3', loop: true },
     congratulations: { file: 'LNGS_congratulations.mp3', loop: true },
-    fiveBelow: { file: 'LNGS_fivebelow.mp3'},
-    fiveFive: { file: 'LNGS_fivefive.mp3'},
-
+    fiveBelow: { file: 'LNGS_fivebelow.mp3' },
+    fiveFive: { file: 'LNGS_fivefive.mp3' },
     correct: { file: 'LNGS_correct.mp3' },
     wrong: { file: 'LNGS_notcorrect.mp3' },
     pickNumber: { file: 'LNGS_pickaNumber.mp3' },
@@ -32,9 +33,11 @@ export class SoundService {
     this.isMuted = mute;
 
     if (mute) {
-      this.activeEffectAudio?.pause();
+      this.bgAudio?.pause();
+      this.effectAudio?.pause();
     } else {
-      this.activeEffectAudio?.play().catch((err) => this.handlePlayError(err));
+      this.bgAudio?.play().catch((err) => this.handlePlayError(err));
+      this.effectAudio?.play().catch((err) => this.handlePlayError(err));
     }
   }
 
@@ -46,6 +49,28 @@ export class SoundService {
     return this.isMuted;
   }
 
+  /** 🔊 Start background loop, default volume = 0.05 */
+  playBackgroundMusic(key: string, volume: number = 1.0): void {
+    const config = this.soundMap[key];
+    if (!config || !config.loop) return;
+
+    if (this.bgAudio) {
+      this.bgAudio.pause();
+    }
+
+    const audio = new Audio(`${this.basePath}${config.file}`);
+    audio.loop = true;
+    const isEffectPlaying = this.effectAudio && !this.effectAudio.paused;
+    audio.volume = isEffectPlaying ? 0.3 : volume;
+    this.bgAudio = audio;
+    // this.rememberBackgroundMusic(key, volume);
+
+    if (!this.isMuted) {
+      audio.play().catch((err) => this.handlePlayError(err));
+    }
+  }
+
+  /** 🔊 Play sound effect, lower bg volume during playback */
   play(key: string): void {
     const config = this.soundMap[key];
     if (!config) {
@@ -55,25 +80,61 @@ export class SoundService {
 
     const { file, loop = false } = config;
 
-    // Avoid stopping/starting the same sound again
+    // If same effect is playing, ignore
     if (
-      this.currentKey === key &&
-      this.activeEffectAudio &&
-      !this.activeEffectAudio.paused
+      this.currentEffectKey === key &&
+      this.effectAudio &&
+      !this.effectAudio.paused
     ) {
       return;
     }
 
-    this.stopAllAudio();
+    // Stop current effect
+    this.effectAudio?.pause();
+    this.effectAudio = undefined;
 
-    const audio = new Audio(`${this.basePath}${file}`);
-    audio.loop = loop;
+    const effect = new Audio(`${this.basePath}${file}`);
+    effect.loop = loop;
+    effect.volume = 1.0;
+    this.effectAudio = effect;
+    this.currentEffectKey = key;
 
-    this.activeEffectAudio = audio;
-    this.currentKey = key;
+    // 🔉 Duck background music while effect plays
+    this.duckBackground();
+
+    effect.onended = () => {
+      this.restoreBackgroundVolume();
+    };
 
     if (!this.isMuted) {
-      audio.play().catch((err) => this.handlePlayError(err));
+      effect.play().catch((err) => this.handlePlayError(err));
+    }
+  }
+
+  pauseAudio(): void {
+    this.effectAudio?.pause();
+    this.bgAudio?.pause();
+  }
+
+  stopAllAudio(): void {
+    this.effectAudio?.pause();
+    this.effectAudio = undefined;
+
+    this.bgAudio?.pause();
+    this.bgAudio = undefined;
+
+    this.currentEffectKey = undefined;
+  }
+
+  private duckBackground(): void {
+    if (this.bgAudio) {
+      this.bgAudio.volume = 0.3; // 👈 duck to lower volume
+    }
+  }
+
+  private restoreBackgroundVolume(): void {
+    if (this.bgAudio) {
+      this.bgAudio.volume = 1.0; // 👈 restore normal volume
     }
   }
 
@@ -81,16 +142,18 @@ export class SoundService {
     console.warn('Sound play error:', err);
   }
 
-  pauseAudio(): void {
-    this.activeEffectAudio?.pause();
-  }
+resumeLastBackgroundMusic(): void {
+  const key = localStorage.getItem('lastBgMusicKey');
+  const volumeStr = localStorage.getItem('lastBgMusicVolume');
+  const volume = volumeStr ? parseFloat(volumeStr) : 1.0;
 
-  stopAllAudio(): void {
-    if (this.activeEffectAudio) {
-      this.activeEffectAudio.pause();
-      this.activeEffectAudio.currentTime = 0;
-    }
-    this.activeEffectAudio = undefined;
-    this.currentKey = undefined;
+  if (key) {
+    this.playBackgroundMusic(key, volume);
+  }
+}
+
+  rememberBackgroundMusic(key: string, volume: number): void {
+    localStorage.setItem('lastBgMusicKey', key);
+    localStorage.setItem('lastBgMusicVolume', volume.toString());
   }
 }
