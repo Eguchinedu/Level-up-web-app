@@ -115,6 +115,16 @@ export class SoundService {
     this.effectAudio?.pause();
     this.bgAudio?.pause();
   }
+  
+  stopEffect(): void {
+  if (this.effectAudio) {
+    this.effectAudio.pause();
+    this.effectAudio.currentTime = 0;
+    this.effectAudio = undefined;
+    this.currentEffectKey = undefined;
+    this.restoreBackgroundVolume();
+  }
+}
 
   stopAllAudio(): void {
     this.effectAudio?.pause();
