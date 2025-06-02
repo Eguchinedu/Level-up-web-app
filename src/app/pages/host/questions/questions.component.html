@@ -25,17 +25,17 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-5 w-full gap-2 lg:gap-0">
+    <div class="grid grid-cols-5 w-full gap-2 lg:gap-0 ">
       <div
-        class="flex flex-col items-center justify-center transition duration-700 ease-in-out w-full text-center"
+        class="flex flex-col items-center justify-center transition duration-700 ease-in-out w-full text-center "
         [ngClass]="
           revealAnswer
-            ? 'lg:col-span-3 col-span-full lg:-translate-x-5'
+            ? 'lg:col-span-3 lg:px-7 col-span-full lg:-translate-x-5'
             : 'col-span-full'
         "
       >
         <div>
-          <p class="text-lg lg:text-2xl break-words">
+          <p class="text-lg lg:text-4xl font-bold break-words">
             {{ questionList[currentIndex].question }}
           </p>
         </div>
@@ -81,21 +81,21 @@
           class="border-[2px] border-transparent rounded-lg p-2 lg:p-4 shadow-inner shadow-gray-400 bg-slate-100 w-[80%] md:max-w-[70%] flex flex-col gap-2 lg:gap-4"
         >
           <p
-            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
+            class="text-nowrap p-2 font-bold bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-lg "
           >
             <span>
               {{ questionList[currentIndex].answerA }}
             </span>
           </p>
           <p
-            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
+            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-lg font-bold"
           >
             <span>
               {{ questionList[currentIndex].answerB }}
             </span>
           </p>
           <p
-            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-sm font-medium"
+            class="text-nowrap p-2 bg-white border-transparent rounded-lg shadow-lg text-center text-[8px] lg:text-lg font-bold"
           >
             <span>
               {{ questionList[currentIndex].answerC }}
@@ -104,13 +104,13 @@
 
           <div class="flex items-center gap-4 justify-center">
             <button
-              class="border-red-400 bg-white border-[2px] rounded-lg w-full text-[8px] lg:text-sm p-2 hover:bg-red-50"
+              class="border-red-400 bg-white border-[2px] rounded-lg w-full text-[8px] lg:text-sm p-2 hover:bg-red-50 font-bold"
               (click)="wrongAnswer()"
             >
               Wrong
             </button>
             <button
-              class="border-green-400 hover:bg-green-100 bg-white border-[2px] text-[8px] lg:text-sm rounded-lg w-full p-2"
+              class="border-green-400 hover:bg-green-100 bg-white border-[2px] text-[8px] lg:text-sm rounded-lg w-full p-2  font-bold"
               (click)="correctAnswer()"
             >
               Correct
