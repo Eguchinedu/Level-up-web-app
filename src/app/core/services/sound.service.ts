@@ -12,21 +12,21 @@ export class SoundService {
   private currentEffectKey?: string;
 
   private soundMap: Record<string, { file: string; loop?: boolean }> = {
-    gameStart: { file: 'game-start.wav', loop: true },
-    introMessage: { file: 'LNGS_v2.mp3', loop: true },
-    outroMessage: { file: 'LNGS_outroMessage.mp3', loop: true },
-    congratulations: { file: 'LNGS_congratulations.mp3', loop: true },
-    fiveBelow: { file: 'LNGS_fivebelow.mp3' },
-    fiveFive: { file: 'LNGS_fivefive.mp3' },
-    correct: { file: 'LNGS_correct.mp3' },
-    wrong: { file: 'LNGS_notcorrect.mp3' },
-    pickNumber: { file: 'LNGS_pickaNumber.mp3' },
-    priceSelect: { file: 'LNGS_priceSelection.mp3' },
-    randomSelect: { file: 'LNGS_randomSelection.mp3' },
-    sound1k: { file: 'LNGS_1k.mp3' },
-    sound2k: { file: 'LNGS_2k.mp3' },
-    sound5k: { file: 'LNGS_5k.mp3' },
-    sound10k: { file: 'LNGS_10k.mp3' },
+    gameStart: { file: 'game-start.wav', loop: true }, //background sound
+    introMessage: { file: 'LNGS_v2.mp3', loop: true }, //Intro message and instructions
+    outroMessage: { file: 'Outro2.mp3', loop: true }, //exit sound
+    congratulations: { file: 'Selected.mp3', loop: true }, //player selected sound and rules
+    fiveBelow: { file: 'LNGS_fivebelow.mp3' },// gets below 5 questions correct
+    fiveFive: { file: 'LNGS_fivefive.mp3' }, //gets all 5 questions
+    correct: { file: 'LNGS_correct.mp3' },// answer is correct
+    wrong: { file: 'LNGS_notcorrect.mp3' }, // answer is wrong
+    pickNumber: { file: 'LNGS_pickaNumber.mp3' },// pick a number sound
+    priceSelect: { file: 'LNGS_priceSelection.mp3' },// Pick your prize
+    randomSelect: { file: 'LNGS_randomSelection.mp3' },// spinning wheel sound
+    sound1k: { file: 'LNGS_1k.mp3' },// NGN1000 sound
+    sound2k: { file: 'LNGS_2k.mp3' },// NGN2000 sound
+    sound5k: { file: 'LNGS_5k.mp3' },// NGN5000 sound
+    sound10k: { file: 'LNGS_10k.mp3' },// NGN10000 sound
   };
 
   setMute(mute: boolean): void {
@@ -115,16 +115,16 @@ export class SoundService {
     this.effectAudio?.pause();
     this.bgAudio?.pause();
   }
-  
+
   stopEffect(): void {
-  if (this.effectAudio) {
-    this.effectAudio.pause();
-    this.effectAudio.currentTime = 0;
-    this.effectAudio = undefined;
-    this.currentEffectKey = undefined;
-    this.restoreBackgroundVolume();
+    if (this.effectAudio) {
+      this.effectAudio.pause();
+      this.effectAudio.currentTime = 0;
+      this.effectAudio = undefined;
+      this.currentEffectKey = undefined;
+      this.restoreBackgroundVolume();
+    }
   }
-}
 
   stopAllAudio(): void {
     this.effectAudio?.pause();
@@ -152,15 +152,15 @@ export class SoundService {
     console.warn('Sound play error:', err);
   }
 
-resumeLastBackgroundMusic(): void {
-  const key = localStorage.getItem('lastBgMusicKey');
-  const volumeStr = localStorage.getItem('lastBgMusicVolume');
-  const volume = volumeStr ? parseFloat(volumeStr) : 1.0;
+  resumeLastBackgroundMusic(): void {
+    const key = localStorage.getItem('lastBgMusicKey');
+    const volumeStr = localStorage.getItem('lastBgMusicVolume');
+    const volume = volumeStr ? parseFloat(volumeStr) : 1.0;
 
-  if (key) {
-    this.playBackgroundMusic(key, volume);
+    if (key) {
+      this.playBackgroundMusic(key, volume);
+    }
   }
-}
 
   rememberBackgroundMusic(key: string, volume: number): void {
     localStorage.setItem('lastBgMusicKey', key);
