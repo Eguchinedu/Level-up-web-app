@@ -13,8 +13,8 @@ export class SoundService {
 
   private soundMap: Record<string, { file: string; loop?: boolean }> = {
     gameStart: { file: 'game-start.wav', loop: true }, //background sound
-    introMessage: { file: 'LNGS_v2.mp3', loop: true }, //Intro message and instructions
-    outroMessage: { file: 'Outro2.mp3', loop: true }, //exit sound
+    introMessage: { file: 'Intro_New.mp3', loop: true }, //Intro message and instructions
+    outroMessage: { file: 'Outro_New.mp3', loop: true }, //exit sound
     congratulations: { file: 'Selected.mp3', loop: true }, //player selected sound and rules
     fiveBelow: { file: 'LNGS_fivebelow.mp3' },// gets below 5 questions correct
     fiveFive: { file: 'LNGS_fivefive.mp3' }, //gets all 5 questions

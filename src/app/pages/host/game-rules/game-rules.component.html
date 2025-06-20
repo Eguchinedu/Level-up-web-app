@@ -45,8 +45,14 @@
         variant="primary"
         label="Continue"
         className=" hover:scale-110 transition duration-700 ease-in-out "
-        (onClick)="nextPage()"
+        (onClick)="confirmPlayerVoice()"
       ></app-button>
     </div>
   </div>
+
 </app-wrapper>
+
+<app-player-confirm-voice
+  [showModal]="showVoiceModal"
+  (close)="nextPage()"
+></app-player-confirm-voice>

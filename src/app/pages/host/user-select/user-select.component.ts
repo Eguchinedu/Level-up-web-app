@@ -122,7 +122,7 @@ this._soundService.play('introMessage');
   animateUserName() {
     if (!this.profilename?.nativeElement || !this.recentlyJoinedPlayer) return;
 
-    this.profilename.nativeElement.innerHTML = `@${this.recentlyJoinedPlayer} just joined`;
+    this.profilename.nativeElement.innerHTML = `${this.recentlyJoinedPlayer} just joined`;
 
     animate(
       this.profilename.nativeElement,
