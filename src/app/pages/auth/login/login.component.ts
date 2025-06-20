@@ -16,6 +16,12 @@ export class LoginComponent {
   isLoading: boolean = false;
   errorMsg!: string;
   passwordVisible: boolean = false;
+  // showVoiceModal: boolean = true;
+
+  // closeVoiceModal() {
+  //   this.showVoiceModal= false;
+
+  // }
 
   constructor(
     private fb: FormBuilder,
@@ -41,7 +47,6 @@ export class LoginComponent {
 
   ngOnInit(): void {
     this._storageService.setPlayerRole('host');
-   
   }
 
   togglePasswordVisibility() {

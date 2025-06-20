@@ -8,10 +8,16 @@ import { SoundService } from '../../../core/services/sound.service';
   styleUrl: './game-rules.component.css',
 })
 export class GameRulesComponent {
-  constructor(private _router: Router, private _soundService : SoundService) {}
+  showVoiceModal: boolean = false;
 
+  constructor(private _router: Router, private _soundService: SoundService) {}
+
+  confirmPlayerVoice() {
+    this.showVoiceModal = true;
+  }
   nextPage() {
-     this._soundService.stopEffect(); 
-     this._router.navigate(['/host/questions']);
+    this.showVoiceModal = false;
+    this._soundService.stopEffect();
+    this._router.navigate(['/host/questions']);
   }
 }

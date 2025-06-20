@@ -61,6 +61,8 @@ export class HostComponent {
 
   repickPlayer() {
     this._storageService.removeParticipantId();
+    this._soundService.stopEffect();
+
     this._router.navigate(['/host/pick-player']);
   }
 
