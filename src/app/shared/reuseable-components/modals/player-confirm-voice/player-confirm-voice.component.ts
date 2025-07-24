@@ -5,7 +5,7 @@ import { animate } from 'motion';
   selector: 'app-player-confirm-voice',
   templateUrl: './player-confirm-voice.component.html',
   styleUrl: './player-confirm-voice.component.css',
-})
+}) 
 export class PlayerConfirmVoiceComponent {
   @Input() showModal: boolean = false;
   @Output() close = new EventEmitter<void>();

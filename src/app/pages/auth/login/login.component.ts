@@ -16,12 +16,29 @@ export class LoginComponent {
   isLoading: boolean = false;
   errorMsg!: string;
   passwordVisible: boolean = false;
-  // showVoiceModal: boolean = true;
 
-  // closeVoiceModal() {
-  //   this.showVoiceModal= false;
 
+  // testing area
+
+  
+  // showEndShowConfirmModal: boolean = false;
+  // showEndShowModal: boolean = false;
+
+  // closeEndShowConfirmModal() {
+  //   this.showEndShowConfirmModal = false;
+  //   this.showEndShowModal = true;
   // }
+  // logout() {
+  //   this.showEndShowConfirmModal = false;
+  //   this.showEndShowModal = false;
+  //   this._authService.logout();
+  // }
+
+  // closeEndShowModal() {
+  //   this.showEndShowModal = false;
+  // }
+
+  // testing area
 
   constructor(
     private fb: FormBuilder,

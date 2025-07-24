@@ -1,0 +1,40 @@
+<div
+  class="fixed w-full h-full bg-[rgba(0,0,0,0.5)] z-50 flex items-center justify-center top-0 left-0"
+  [ngClass]="showModal ? 'opacity-100 ' : ' opacity-0  pointer-events-none'"
+>
+  <canvas
+    id="confettiCanvas"
+    class="absolute top-0 left-0 w-full h-full"
+  ></canvas>
+ 
+  <!-- card -->
+  <div
+    class="bg-purpleGd border-[2px] border-white relative p-5 rounded-lg flex items-center justify-center flex-col text-center modal-box max-w-[400px]  gap-10 w-full mx-5 transition-opacity duration-300 ease-in-out"
+    #card
+  >
+    <div >
+      <div class="h-fit w-[250px] mt-10 ">
+      <img
+        src="../../../../assets/images/Logo.png"
+        alt="logo"
+        class="w-full"
+        #logo
+      />
+    </div>
+    </div>
+    <div class="">
+      <p class="text-white text-base jungle-font tracking-wider">
+      Thanks for playing 
+      <span class="text-2xl">
+
+          Level Up Naija! 🎉
+      </span>
+      </p>
+    </div>
+    <div class="flex gap-2 items-start">
+     
+      <p class="text-sm text-white ">Live show has ended, Exiting game in {{ countdown }}s  👍</p>
+    </div>
+   
+  </div>
+</div>

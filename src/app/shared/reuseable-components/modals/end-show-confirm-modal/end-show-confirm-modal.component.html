@@ -1,0 +1,46 @@
+<div
+  class="fixed w-full h-full bg-[rgba(0,0,0,0.5)] z-50 flex items-center justify-center top-0 left-0"
+  [ngClass]="showModal ? 'opacity-100 ' : ' opacity-0  pointer-events-none'"
+>
+  <canvas
+    id="confettiCanvas"
+    class="absolute top-0 left-0 w-full h-full"
+  ></canvas>
+
+  <!-- card front -->
+  <div
+    class="bg-purpleGd border-[2px] border-white relative rounded-lg modal-box max-w-[300px] min-h-[313px] w-full mx-5 p-5 transition-transform duration-500 ease-in-out"
+    #card
+  >
+    <div
+      class="absolute top-0 left-0 w-full h-full flex items-center justify-center flex-col text-center gap-2"
+    >
+      <div class="w-[96px] h-[96px]">
+        <img
+          src="../../../../../assets/images/end-show-confirm-emoji.png"
+          class="w-full object-cover"
+          #logo
+        />
+      </div>
+      <div>
+        <p class="text-white jungle-font text-lg tracking-wider mt-4">
+          Are you sure you want end the show?
+        </p>
+      </div>
+      <div class="text-white grid grid-cols-2 w-full mt-5 gap-3 px-5">
+        <button
+          class="w-full bg-[#ff1a1ae5] py-3 col-span-1 hover:text-button001 rounded-[4px]"
+          (click)="handleYesClick()"
+        >
+          Yes
+        </button>
+        <button
+          class="w-full col-span-1 py-3 hover:text-button001"
+          (click)="handleNoClick()"
+        >
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
