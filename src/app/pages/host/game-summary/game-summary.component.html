@@ -57,10 +57,16 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-center mt-2">
+    <div class="flex items-center gap-5 mt-2">
       <app-button
         variant="primary"
         label="Continue"
+        className=" hover:scale-110 transition duration-700 ease-in-out "
+        (onClick)="startNewRound()"
+      ></app-button>
+      <app-button
+        variant="primary"
+        label="End Show"
         className=" hover:scale-110 transition duration-700 ease-in-out "
         (onClick)="endGame()"
       ></app-button>
@@ -77,3 +83,14 @@
     <p class="jungle-font text-3xl">{{ errorMsg }}</p>
   </div>
 </app-wrapper>
+
+<app-end-show-confirm-modal
+  [showModal]="showEndShowConfirmModal"
+  [showEndModal]="showEndShowModal"
+  (close)="closeEndShowConfirmModal()"
+></app-end-show-confirm-modal>
+<app-end-show-modal
+  [showModal]="showEndShowModal"
+  (close)="closeEndShowModal()"
+  (logout)="logout()"
+></app-end-show-modal>

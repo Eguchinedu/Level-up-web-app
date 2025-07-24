@@ -5,6 +5,7 @@ import { ICalcTotalPrize } from '../../../core/interfaces/game';
 import { GameService } from '../../../core/services/game.service';
 import { StorageService } from '../../../core/services/storage.service';
 import { SoundService } from '../../../core/services/sound.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-game-summary',
@@ -21,17 +22,39 @@ export class GameSummaryComponent {
   message: string = '';
   private confettiStop = false;
 
+  showEndShowConfirmModal: boolean = false;
+  showEndShowModal: boolean = false;
+
   constructor(
     private _router: Router,
     private _storageService: StorageService,
     private _gameService: GameService,
-    private _soundService: SoundService
+    private _soundService: SoundService,
+    private _authService: AuthService,
+    
   ) {}
 
-  endGame() {
+  startNewRound() {
     this._router.navigate(['/host/pick-player']);
     this._storageService.removeParticipantId();
     localStorage.removeItem('quizState');
+  }
+
+  closeEndShowConfirmModal() {
+    this.showEndShowConfirmModal = false;
+    this.showEndShowModal = true;
+  }
+  logout() {
+    this.showEndShowConfirmModal = false;
+    this.showEndShowModal = false;
+    this._authService.logout();
+  }
+
+  closeEndShowModal() {
+    this.showEndShowModal = false;
+  }
+  endGame() {
+   this.showEndShowConfirmModal = true;
   }
 
   ngOnInit(): void {

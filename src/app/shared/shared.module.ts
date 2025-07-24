@@ -15,6 +15,8 @@ import { CorrectModalThreeComponent } from './reuseable-components/modals/correc
 import { FailModalTwoComponent } from './reuseable-components/modals/fail-modal-two/fail-modal-two.component';
 import { MusicButtonComponent } from './reuseable-components/music-button/music-button.component';
 import { PlayerConfirmVoiceComponent } from './reuseable-components/modals/player-confirm-voice/player-confirm-voice.component';
+import { EndShowConfirmModalComponent } from './reuseable-components/modals/end-show-confirm-modal/end-show-confirm-modal.component';
+import { EndShowModalComponent } from './reuseable-components/modals/end-show-modal/end-show-modal.component';
 
 
 
@@ -33,6 +35,8 @@ import { PlayerConfirmVoiceComponent } from './reuseable-components/modals/playe
     FailModalTwoComponent,
     MusicButtonComponent,
     PlayerConfirmVoiceComponent,
+    EndShowConfirmModalComponent,
+    EndShowModalComponent,
   ],
   imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule],
   exports: [
@@ -52,6 +56,8 @@ import { PlayerConfirmVoiceComponent } from './reuseable-components/modals/playe
     CorrectModalThreeComponent,
     FailModalTwoComponent,
     PlayerConfirmVoiceComponent,
+    EndShowConfirmModalComponent,
+    EndShowModalComponent,
   ],
 })
 export class SharedModule {}
